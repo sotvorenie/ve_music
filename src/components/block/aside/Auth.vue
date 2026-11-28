@@ -19,7 +19,7 @@ import ButtonUi from "@ui/ButtonUi.vue";
 import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
 
-const emits = defineEmits<{
+const emit = defineEmits<{
   success: [message: string]
 }>()
 
@@ -68,7 +68,7 @@ const success = async (response: UserWithToken) => {
         : 'Пользователь успешно зарегистрирован!!'
 
     logIn(response)
-    emits('success', message)
+    emit('success', message)
 
     if (currentTrackStore.track.id >= 0) await checkLike()
   } catch {}

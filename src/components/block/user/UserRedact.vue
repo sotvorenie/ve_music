@@ -29,7 +29,7 @@ const {nextSignal, isCurrent} = useAbortableRequest()
 
 const isLoading = defineModel<boolean>({default: false})
 
-const emits = defineEmits<{
+const emit = defineEmits<{
   logout: [],
 }>()
 
@@ -44,7 +44,7 @@ const handleLogOut = async () => {
       'Выход из профиля',
       'Вы действительно хотите выйти?'
   )
-  if (confirm) emits('logout')
+  if (confirm) emit('logout')
 }
 
 const handleUpdateName = async () => {
