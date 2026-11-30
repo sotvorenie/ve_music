@@ -73,11 +73,14 @@ const search = async () => {
     const promises: Promise<unknown>[] = [isArtistPage ? useArtistsLoader().load(true) : useTracksLoader().load(true)]
 
     if (userStore.isLogged) {
-      const isDuplicate = searchStore.searchHistory.some(s => s.search.includes(searchStore.searchName))
+      const formattedName = searchStore.searchName.trim().toLowerCase()
+      const isDuplicate = searchStore.searchHistory.some(s => {
+        s.search.includes(formattedName)
+      })
       if (!isDuplicate) {
         promises.push(
             SearchService.create(
-                searchStore.searchName,
+                formattedName,
                 isArtistPage ? SearchTypes.ARTISTS : SearchTypes.MUSIC,
                 signal,
             )
