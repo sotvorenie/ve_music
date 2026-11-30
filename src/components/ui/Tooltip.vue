@@ -29,7 +29,7 @@ onBeforeUnmount(() => globalThis.removeEventListener('click', handleClickOutside
 <template>
 
   <div :class="[
-            'tooltip relative z-[100] leading-none',
+            'tooltip relative z-[1001] leading-none',
             hasDelay && 'has-delay',
             show && 'is-active',
             hasHover && 'has-hover',
