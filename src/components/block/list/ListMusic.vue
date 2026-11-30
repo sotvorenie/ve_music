@@ -25,8 +25,6 @@ import useMenuStore from "@store/useMenuStore.ts";
 const menuStore = useMenuStore();
 import useGenresStore from "@store/useGenresStore.ts";
 const genresStore = useGenresStore();
-import useArtistsStore from "@store/useArtistsStore.ts";
-const artistStore = useArtistsStore();
 import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
 import useTracksStore from "@store/music/useTracksStore.ts";
