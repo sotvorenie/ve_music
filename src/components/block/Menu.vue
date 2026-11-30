@@ -3,9 +3,9 @@ import {ref} from "vue";
 
 import {Genre} from "@/types/genre.ts";
 
-import {GenreService} from "@api/genre/GenreService.ts";
-
 import {menuList} from "@data/menuList.ts";
+
+import {GenreService} from "@api/genre/GenreService.ts";
 
 import Modal from "@ui/Modal.vue";
 import Icon from "@ui/Icon.vue";

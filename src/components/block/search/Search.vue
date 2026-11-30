@@ -3,6 +3,8 @@ import {computed, ref} from "vue";
 
 import {Search, SearchTypes} from "@/types/search.ts";
 
+import {searchPlaceholders} from "@data/searchPlaceholders.ts";
+
 import {isCanceledErr} from "@/api";
 import {SearchService} from "@api/search/SearchService.ts";
 
@@ -32,30 +34,21 @@ const userStore = useUserStore();
 
 const {nextSignal} = useAbortableRequest()
 
-const allPlaceholders = {
-  all: 'Поиск по всем трекам',
-  genre: 'Поиск треков в жанре',
-  artists: 'Поиск исполнителя',
-  artistSong: 'Поиск треков исполнителя',
-  history: 'Поиск треков в истории',
-  favorites: 'Поиск треков в избранном',
-}
-
 const placeholder = computed(() => {
   if (menuStore.menuMode === 'genres') {
     if (menuStore.listMode === 'music' && genresStore.currentGenre.id === -1)
-      return allPlaceholders.all
+      return searchPlaceholders.all
     if (menuStore.listMode === 'music' && genresStore.currentGenre.id >= 0)
-      return allPlaceholders.genre + ' ' + genresStore.currentGenre.name
+      return searchPlaceholders.genre + ' ' + genresStore.currentGenre.name
     if (menuStore.listMode === 'artists')
-      return allPlaceholders.artists
+      return searchPlaceholders.artists
     if (menuStore.listMode === 'music' && artistStore.currentArtist.id >= 0)
-      return allPlaceholders.artistSong + ' ' + artistStore.currentArtist.name
+      return searchPlaceholders.artistSong + ' ' + artistStore.currentArtist.name
   }
   if (menuStore.menuMode === 'history')
-    return allPlaceholders.history
+    return searchPlaceholders.history
   if (menuStore.menuMode === 'favorites')
-    return allPlaceholders.favorites
+    return searchPlaceholders.favorites
 })
 
 const isSearchAbsoluteOpen = ref<boolean>(false)
@@ -190,8 +183,7 @@ const handleClear = () => {
         <template v-if="isSearchAbsoluteOpen">
           <SearchHints @click-search="search"/>
 
-          <SearchHistory class="absolute top-full w-full"
-                         @click-search="search"
+          <SearchHistory @click-search="search"
           />
         </template>
       </div>
