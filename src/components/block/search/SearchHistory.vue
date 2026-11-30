@@ -8,19 +8,22 @@ import {SearchService} from "@api/search/SearchService.ts";
 
 import {useAbortableRequest} from "@composables/useAbortableRequest.ts";
 
-import Icon from "@ui/Icon.vue";
-
-import CrossIcon from "@icons/CrossIcon.vue";
+import SearchList from "@components/search/SearchList.vue";
 
 import useSearchStore from "@store/useSearchStore.ts";
 const searchStore = useSearchStore();
 
+const emit = defineEmits<{
+  clickSearch: []
+}>()
+
 const {nextSignal, isCurrent} = useAbortableRequest()
 
-const searchList = ref<Search[]>([])
+const searchItems = ref<Search[]>([])
 
 const handleSearch = (search: string) => {
   searchStore.searchName = search
+  emit('clickSearch')
 }
 
 const deleteSearch = async (id: number) => {
@@ -32,44 +35,34 @@ const deleteSearch = async (id: number) => {
     if (isCanceledErr(err)) return
   } finally {
     if (isCurrent(signal)) {
-      searchList.value = searchList.value.filter(search => search.id !== id)
+      searchItems.value = searchItems.value.filter(search => search.id !== id)
     }
   }
 }
 
 const getSearchHistory = async () => {
-  if (searchList.value.length) return
+  if (searchItems.value.length) return
 
   const signal = nextSignal()
 
   try {
     const response = await SearchService.getList(signal)
-    searchList.value = response.data
+    searchItems.value = response.data
   } catch (err:unknown) {
     if (isCanceledErr(err)) return
   }
 }
 
-await getSearchHistory()
+if (!searchStore.searchHistory) await getSearchHistory()
 </script>
 
 <template>
 
-  <ul v-auto-animate>
-    <li v-for="search in searchList"
-        :key="search.id"
-    >
-      <div @click="handleSearch(search.search)">
-        <span>{{search.search}}</span>
-
-        <button class=""
-                @click.stop="deleteSearch(search.id)">
-                type="button"
-        >
-          <Icon :name="CrossIcon" :size="20"/>
-        </button>
-      </div>
-    </li>
-  </ul>
+  <SearchList v-if="!searchStore.searchName.length"
+              :items="searchItems"
+              has-delete
+              @select="handleSearch"
+              @delete="deleteSearch"
+  />
 
 </template>

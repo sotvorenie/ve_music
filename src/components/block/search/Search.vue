@@ -1,11 +1,17 @@
 <script setup lang="ts">
-import {computed} from "vue";
+import {computed, ref} from "vue";
+
+import {Search, SearchTypes} from "@/types/search.ts";
+
+import {isCanceledErr} from "@/api";
+import {SearchService} from "@api/search/SearchService.ts";
 
 import {useTracksLoader} from "@composables/useTracksLoader.ts";
 import {useArtistsLoader} from "@composables/useArtistsLoader.ts";
-import {debounce} from "@utils/debounce.ts";
+import {useAbortableRequest} from "@composables/useAbortableRequest.ts";
 
 import SearchHistory from "@components/search/SearchHistory.vue";
+import SearchHints from "@components/search/SearchHints.vue";
 
 import Tooltip from "@ui/Tooltip.vue";
 import Icon from "@ui/Icon.vue";
@@ -21,6 +27,10 @@ import useArtistsStore from "@store/useArtistsStore.ts";
 const artistStore = useArtistsStore();
 import useGenresStore from "@store/useGenresStore.ts";
 const genresStore = useGenresStore();
+import useUserStore from "@store/useUserStore.ts";
+const userStore = useUserStore();
+
+const {nextSignal} = useAbortableRequest()
 
 const allPlaceholders = {
   all: 'Поиск по всем трекам',
@@ -48,22 +58,61 @@ const placeholder = computed(() => {
     return allPlaceholders.favorites
 })
 
-const search = () => {
-  menuStore.listMode === 'artists' ? useArtistsLoader().load(true) : useTracksLoader().load(true)
+const isSearchAbsoluteOpen = ref<boolean>(false)
+
+const inputRef = ref<HTMLInputElement | null>(null)
+
+const onFocus = () => {
+  isSearchAbsoluteOpen.value = true
+}
+
+const onBlur = () => {
+  isSearchAbsoluteOpen.value = false
+}
+
+const search = async () => {
+  const isArtistPage = menuStore.listMode === 'artists'
+  inputRef.value?.blur()
+
+  const signal = nextSignal()
+
+  try {
+    const promises: Promise<unknown>[] = [isArtistPage ? useArtistsLoader().load(true) : useTracksLoader().load(true)]
+
+    if (userStore.isLogged) {
+      const isDuplicate = searchStore.searchHistory.some(s => s.search.includes(searchStore.searchName))
+      if (!isDuplicate) {
+        promises.push(
+            SearchService.create(
+                searchStore.searchName,
+                isArtistPage ? SearchTypes.ARTISTS : SearchTypes.MUSIC,
+                signal,
+            )
+        )
+      }
+    }
+
+    const results = await Promise.allSettled(promises)
+    const newSearchResult = results[1]
+
+    if (newSearchResult?.status === 'fulfilled' && newSearchResult.value) {
+      searchStore.searchHistory.push(newSearchResult.value as Search)
+    }
+  } catch (err: unknown) {
+    if (isCanceledErr(err)) return
+  }
 }
 
 const handleClear = () => {
   searchStore.searchName = ''
   search()
 }
-
-const inputSearchName = debounce(search, 500)
 </script>
 
 <template>
 
   <div class="search">
-    <Tooltip class="!absolute z-10 top-5.5 3xl:top-7.5 left-20 3xl:left-25"
+    <Tooltip class="!absolute z-[1000] top-5.5 3xl:top-7.5 left-20 3xl:left-25"
              position="bottom-right"
              has-delay
     >
@@ -98,18 +147,20 @@ const inputSearchName = debounce(search, 500)
     <Transition name="list">
       <div v-if="searchStore.isOpen"
            :class="[
-               'absolute left-64 3xl:left-100 z-10 w-105 transition-[top] duration-300',
+               'absolute left-64 3xl:left-100 z-[1000] w-105 transition-[top] duration-300',
                menuStore.menuMode === 'genres' ? 'top-15' : 'top-20'
            ]"
       >
-        <div class="relative h-13 3xl:h-15 flex overflow-hidden bg-dark-15 rounded-[1rem] border border-light">
+        <div class="relative h-13 3xl:h-15 flex overflow-hidden bg-dark-15 rounded-[1rem] border border-light z-10">
           <Transition :name="searchStore.searchName ? '' : 'fade'" mode="out-in">
             <input :key="`${menuStore.menuMode}-${menuStore.listMode}-${genresStore.currentGenre.id}`"
                    class="w-full bg-transparent h-full pl-5 pr-25 3xl:pr-27"
                    v-model="searchStore.searchName"
                    :placeholder="placeholder"
                    @keydown.enter="search"
-                   @input="inputSearchName"
+                   @focus="onFocus"
+                   @blur="onBlur"
+                   ref="inputRef"
             >
           </Transition>
 
@@ -136,9 +187,13 @@ const inputSearchName = debounce(search, 500)
           </button>
         </div>
 
-        <SearchHistory v-if="searchStore.isOpen"
-                       class="absolute top-full w-full"
-        />
+        <template v-if="isSearchAbsoluteOpen">
+          <SearchHints @click-search="search"/>
+
+          <SearchHistory class="absolute top-full w-full"
+                         @click-search="search"
+          />
+        </template>
       </div>
     </Transition>
   </div>
