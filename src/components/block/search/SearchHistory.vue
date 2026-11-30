@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {ref} from "vue";
 
-import {Search} from "@/types/search.ts";
+import {Search, SearchTypes} from "@/types/search.ts";
 
 import {isCanceledErr} from "@/api";
 import {SearchService} from "@api/search/SearchService.ts";
@@ -12,6 +12,8 @@ import SearchList from "@components/search/SearchList.vue";
 
 import useSearchStore from "@store/useSearchStore.ts";
 const searchStore = useSearchStore();
+import useMenuStore from "@store/useMenuStore.ts";
+const menuStore = useMenuStore();
 
 const emit = defineEmits<{
   clickSearch: []
@@ -41,19 +43,18 @@ const deleteSearch = async (id: number) => {
 }
 
 const getSearchHistory = async () => {
-  if (searchItems.value.length) return
-
+  const isArtistsPage = menuStore.listMode === 'artists'
   const signal = nextSignal()
 
   try {
-    const response = await SearchService.getList(signal)
+    const response = await SearchService.getList(isArtistsPage ? SearchTypes.ARTISTS : SearchTypes.MUSIC, signal)
     searchItems.value = response.data
   } catch (err:unknown) {
     if (isCanceledErr(err)) return
   }
 }
 
-if (!searchStore.searchHistory) await getSearchHistory()
+await getSearchHistory()
 </script>
 
 <template>

@@ -32,9 +32,14 @@ export const SearchService = {
     },
 
     getList(
+        type: SearchTypes,
         signal?: AbortSignal,
     ): Promise<ListResponse<Search>> {
-        return apiGet('/search', {signal})
+        const params = new URLSearchParams({
+            type,
+        })
+
+        return apiGet(`/search?${params}`, {signal})
     },
 
     create(

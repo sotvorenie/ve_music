@@ -63,7 +63,7 @@ const onBlur = () => {
   isSearchAbsoluteOpen.value = false
 }
 
-const search = async () => {
+const search = async (fromHints: boolean = false) => {
   const isArtistPage = menuStore.listMode === 'artists'
   inputRef.value?.blur()
 
@@ -72,12 +72,10 @@ const search = async () => {
   try {
     const promises: Promise<unknown>[] = [isArtistPage ? useArtistsLoader().load(true) : useTracksLoader().load(true)]
 
-    if (userStore.isLogged) {
-      const formattedName = searchStore.searchName.trim().toLowerCase()
-      const isDuplicate = searchStore.searchHistory.some(s => {
-        s.search.includes(formattedName)
-      })
-      if (!isDuplicate) {
+    if (userStore.isLogged && fromHints) {
+      const formattedName = searchStore.searchName.trim()
+      const isDuplicate = searchStore.searchHistory.some(s => s.search === formattedName)
+      if (!isDuplicate && formattedName.length > 1) {
         promises.push(
             SearchService.create(
                 formattedName,
@@ -99,9 +97,10 @@ const search = async () => {
   }
 }
 
-const handleClear = () => {
+const handleClear = async () => {
   searchStore.searchName = ''
-  search()
+  await search()
+  inputRef.value?.focus()
 }
 </script>
 
@@ -153,7 +152,7 @@ const handleClear = () => {
                    class="w-full bg-transparent h-full pl-5 pr-25 3xl:pr-27"
                    v-model="searchStore.searchName"
                    :placeholder="placeholder"
-                   @keydown.enter="search"
+                   @keydown.enter="search()"
                    @focus="onFocus"
                    @blur="onBlur"
                    ref="inputRef"
@@ -172,10 +171,10 @@ const handleClear = () => {
           </Transition>
 
           <button :class="[
-                  'recolor-svg absolute flex-center top-0 right-0 w-[12%] 3xl:w-[15%] h-full p-4 bg-dark-alt !transition-[translate,opacity] hover:text-accent',
-                  searchStore.searchName ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
-                ]"
-                  @click="search"
+                    'recolor-svg absolute flex-center top-0 right-0 w-[12%] 3xl:w-[15%] h-full p-4 bg-dark-alt !transition-[translate,opacity] hover:text-accent',
+                    searchStore.searchName ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
+                  ]"
+                  @click="search()"
                   title="Поиск"
                   type="button"
           >
@@ -184,9 +183,13 @@ const handleClear = () => {
         </div>
 
         <template v-if="isSearchAbsoluteOpen">
-          <SearchHints @click-search="search"/>
+          <SearchHints @click-search="search(true)"/>
 
-          <SearchHistory @click-search="search"/>
+          <Suspense>
+            <template #default>
+              <SearchHistory @click-search="search"/>
+            </template>
+          </Suspense>
         </template>
       </div>
     </Transition>

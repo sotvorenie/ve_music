@@ -2,6 +2,7 @@
 import {Search} from "@/types/search.ts";
 
 import Icon from "@ui/Icon.vue";
+import Tooltip from "@ui/Tooltip.vue";
 
 import CrossIcon from "@icons/CrossIcon.vue";
 
@@ -27,19 +28,27 @@ const emit = defineEmits<{
   >
     <li v-for="item in items"
         :key="item.id"
-        class="p-3 cursor-pointer hover:text-accent leading-none text-sm transition-[background-color] hover:bg-light/3"
+        class="flex items-center justify-between gap-3 p-3 cursor-pointer hover:text-accent leading-none text-sm transition-[background-color] hover:bg-light/3"
         @click="emit('select', item.search)"
         @mousedown.prevent
     >
-      <span>{{item.search}}</span>
+      <span class="truncate">{{item.search}}</span>
 
-      <button v-if="hasDelete"
-              class=""
-              @click.stop="emit('delete', item.id)">
-        type="button"
-        >
-        <Icon :name="CrossIcon" :size="20"/>
-      </button>
+      <Tooltip position="left" has-delay>
+        <template #activator>
+          <button v-if="hasDelete"
+                  class=""
+                  @click.stop="emit('delete', item.id)"
+                  type="button"
+          >
+            <Icon :name="CrossIcon" :size="15" recolor/>
+          </button>
+        </template>
+
+        <template #default>
+          <span class="text-light">Удалить запись</span>
+        </template>
+      </Tooltip>
     </li>
   </ul>
 

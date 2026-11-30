@@ -9,7 +9,7 @@
       &.top {
         transform: translate(-50%, 0);
       }
-      &.right {
+      &.left, &.right {
         transform: translate(0, -50%);
       }
       &.bottom-right {
@@ -44,6 +44,12 @@
 
       bottom: calc(100% + #{rem(10)});
       transform: translate(-50%, 10px);
+    }
+    &.left {
+      @include abs-y;
+
+      right: calc(100% + #{rem(10)});
+      transform: translate(10px, -50%);
     }
     &.right {
       @include abs-y;
