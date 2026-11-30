@@ -63,26 +63,35 @@ const onBlur = () => {
   isSearchAbsoluteOpen.value = false
 }
 
-const search = async (fromHints: boolean = false) => {
-  const isArtistPage = menuStore.listMode === 'artists'
+const search = async (setToHistory: boolean = false) => {
+  const isArtistsPage = menuStore.listMode === 'artists'
+  const type = isArtistsPage ? SearchTypes.ARTISTS : SearchTypes.MUSIC
   inputRef.value?.blur()
 
   const signal = nextSignal()
 
   try {
-    const promises: Promise<unknown>[] = [isArtistPage ? useArtistsLoader().load(true) : useTracksLoader().load(true)]
+    const promises: Promise<unknown>[] = [isArtistsPage ? useArtistsLoader().load(true) : useTracksLoader().load(true)]
 
-    if (userStore.isLogged && fromHints) {
+    if (setToHistory) {
       const formattedName = searchStore.searchName.trim()
       const isDuplicate = searchStore.searchHistory.some(s => s.search === formattedName)
-      if (!isDuplicate && formattedName.length > 1) {
+      if (isDuplicate || formattedName.length < 1) return
+
+      if (userStore.isLogged) {
         promises.push(
             SearchService.create(
                 formattedName,
-                isArtistPage ? SearchTypes.ARTISTS : SearchTypes.MUSIC,
+                type,
                 signal,
             )
         )
+      } else {
+        searchStore.searchHistory.push({
+          id: Date.now(),
+          search: formattedName,
+        })
+        localStorage.setItem(`searchHistory_${type}`, JSON.stringify(searchStore.searchHistory))
       }
     }
 

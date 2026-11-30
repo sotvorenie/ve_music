@@ -87,7 +87,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKey, true))
 
     <Transition name="fade">
       <div v-if="isOpen"
-           class="absolute z-[1000] inset-0 backdrop-brightness-[0.2] backdrop-blur-[5px] bg-[rgba(0,0,0,.6)]"
+           class="absolute z-[1001] inset-0 backdrop-brightness-[0.2] backdrop-blur-[5px] bg-[rgba(0,0,0,.6)]"
            @click="closeBlocksByEscape"
       />
     </Transition>

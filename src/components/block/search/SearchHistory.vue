@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import {ref} from "vue";
-
-import {Search, SearchTypes} from "@/types/search.ts";
+import {SearchTypes} from "@/types/search.ts";
 
 import {isCanceledErr} from "@/api";
 import {SearchService} from "@api/search/SearchService.ts";
@@ -14,6 +12,9 @@ import useSearchStore from "@store/useSearchStore.ts";
 const searchStore = useSearchStore();
 import useMenuStore from "@store/useMenuStore.ts";
 const menuStore = useMenuStore();
+import useUserStore from "@store/useUserStore.ts";
+import {computed} from "vue";
+const userStore = useUserStore();
 
 const emit = defineEmits<{
   clickSearch: []
@@ -21,7 +22,9 @@ const emit = defineEmits<{
 
 const {nextSignal, isCurrent} = useAbortableRequest()
 
-const searchItems = ref<Search[]>([])
+const searchType = computed(() => {
+  return menuStore.listMode === 'artists' ? SearchTypes.ARTISTS : SearchTypes.MUSIC
+})
 
 const handleSearch = (search: string) => {
   searchStore.searchName = search
@@ -32,23 +35,36 @@ const deleteSearch = async (id: number) => {
   const signal = nextSignal()
 
   try {
-    await SearchService.delete(id, signal)
+    if (userStore.isLogged) {
+      await SearchService.delete(id, signal)
+    }
   } catch (err:unknown) {
     if (isCanceledErr(err)) return
   } finally {
     if (isCurrent(signal)) {
-      searchItems.value = searchItems.value.filter(search => search.id !== id)
+      searchStore.searchHistory = searchStore.searchHistory.filter(search => search.id !== id)
+
+      if (!userStore.isLogged) {
+        localStorage.setItem(`searchHistory_${searchType.value}`, JSON.stringify(searchStore.searchHistory))
+      }
     }
   }
 }
 
 const getSearchHistory = async () => {
-  const isArtistsPage = menuStore.listMode === 'artists'
   const signal = nextSignal()
 
   try {
-    const response = await SearchService.getList(isArtistsPage ? SearchTypes.ARTISTS : SearchTypes.MUSIC, signal)
-    searchItems.value = response.data
+    let response
+    if (userStore.isLogged) {
+      response = await SearchService.getList(searchType.value, signal)
+    } else {
+      response = {
+        data: JSON.parse(localStorage.getItem(`searchHistory_${searchType.value}`) ?? '[]')
+      }
+    }
+
+    searchStore.searchHistory = response.data
   } catch (err:unknown) {
     if (isCanceledErr(err)) return
   }
@@ -60,7 +76,7 @@ await getSearchHistory()
 <template>
 
   <SearchList v-if="!searchStore.searchName.length"
-              :items="searchItems"
+              :items="searchStore.searchHistory"
               has-delete
               @select="handleSearch"
               @delete="deleteSearch"
