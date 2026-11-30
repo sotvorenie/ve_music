@@ -38,7 +38,7 @@ const handleIsRandom = () => {
 }
 
 const clearInfo = () => {
-  randomStore.randomIds = []
+  randomStore.randomIds = new Map()
   randomStore.randomIndex = 0
   randomStore.randomSeed = (Math.random() * 2) - 1
   page.value = 1
@@ -65,7 +65,10 @@ const getRandomMusicIds = async (isClear: boolean = false) => {
       signal,
     )
 
-    randomStore.randomIds.push(...response.data)
+    response.data.forEach((id) => {
+      const key = randomStore.randomIds.size
+      randomStore.randomIds.set(key, id)
+    })
     hasMore.value = response.meta.hasMore
     loadedPages.value.add(page.value)
     page.value += 1
@@ -89,7 +92,7 @@ watch(
 watch(
     () => randomStore.randomIndex,
     (index) => {
-      if (index >= randomStore.randomIds.length - 3) {
+      if (index >= randomStore.randomIds.size - 3) {
         getRandomMusicIds()
       }
     }
@@ -98,7 +101,7 @@ watch(
 watch(
     () => currentTrackStore.track.id,
     (id) => {
-      if (id >= 0 && controllersStore.isRandom && !randomStore.randomIds.length) {
+      if (id >= 0 && controllersStore.isRandom && !randomStore.randomIds.size) {
         getRandomMusicIds()
       }
     }
