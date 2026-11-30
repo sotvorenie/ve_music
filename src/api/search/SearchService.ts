@@ -22,16 +22,11 @@ export const SearchService = {
 
     getArtistsHints(
         name: string = '',
-        artistId: number = -1,
-        genreId: number = -1,
         signal?: AbortSignal,
     ): Promise<ListResponse<string>> {
         const params = new URLSearchParams({
             name,
         })
-
-        if (artistId >= 0) params.append('artist_id', String(artistId))
-        if (genreId >= 0) params.append('genre_id', String(genreId))
 
         return apiGet(`/search/artists/hints?${params}`, {signal})
     },

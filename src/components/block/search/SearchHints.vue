@@ -49,8 +49,6 @@ const getHints = async () => {
         )
         : await SearchService.getArtistsHints(
             searchStore.searchName,
-            artistsStore.currentArtist.id,
-            genresStore.currentGenre.id,
             signal,
         )
 
