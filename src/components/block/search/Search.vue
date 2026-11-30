@@ -183,8 +183,7 @@ const handleClear = () => {
         <template v-if="isSearchAbsoluteOpen">
           <SearchHints @click-search="search"/>
 
-          <SearchHistory @click-search="search"
-          />
+          <SearchHistory @click-search="search"/>
         </template>
       </div>
     </Transition>
