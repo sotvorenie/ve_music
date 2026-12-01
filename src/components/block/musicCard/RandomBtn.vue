@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {ref, watch} from "vue";
+import {useI18n} from "vue-i18n";
 
 import {isCanceledErr} from "@/api";
 import {MusicService} from "@api/music/MusicService.ts";
@@ -23,6 +24,17 @@ import useRandomStore from "@store/music/useRandomStore.ts";
 const randomStore = useRandomStore();
 import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
+
+const {t} = useI18n({
+  messages: {
+    ru: {
+      tooltipMessage: 'Воспроизведение в случайном порядке',
+    },
+    en: {
+      tooltipMessage: 'Shuffle playback',
+    },
+  },
+})
 
 const {nextSignal, isCurrent} = useAbortableRequest()
 
@@ -125,7 +137,7 @@ watch(
     </template>
 
     <template #default>
-      Воспроизведение в случайном порядке
+      {{t('tooltipMessage')}}
     </template>
   </Tooltip>
 

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import {useI18n} from "vue-i18n";
+
 import ListMusic from "@components/list/ListMusic.vue";
 import ListArtists from "@components/list/ListArtists.vue";
 
@@ -15,6 +17,27 @@ import useGenresStore from "@store/useGenresStore.ts";
 const genresStore = useGenresStore();
 import useTracksStore from "@store/music/useTracksStore.ts";
 const tracksStore = useTracksStore();
+
+const {t} = useI18n({
+  messages: {
+    ru: {
+      buttons: {
+        music: 'Музыка',
+        artists: 'Исполнители',
+      },
+
+      artistsCount: 'Исполнителей',
+    },
+    en: {
+      buttons: {
+        music: 'Music',
+        artists: 'Performers',
+      },
+
+      artistsCount: 'Performers',
+    },
+  },
+})
 
 const listComponents = {
   music: ListMusic,
@@ -49,13 +72,13 @@ const handleArtistsTab = async () => {
       <ButtonUi :is-active="menuStore.listMode === 'music'"
                 @click="handleTracksTab"
       >
-        Музыка
+        {{t('buttons.music')}}
       </ButtonUi>
 
       <ButtonUi :is-active="menuStore.listMode === 'artists'"
                 @click="handleArtistsTab"
       >
-        Исполнители
+        {{t('buttons.artists')}}
       </ButtonUi>
     </div>
 
@@ -72,7 +95,7 @@ const handleArtistsTab = async () => {
     </template>
 
     <div v-if="menuStore.listMode === 'artists'" class="mb-2.5">
-      Исполнителей: {{artistStore.meta.total || 0}}
+      {{t('artistsCount')}}: {{artistStore.meta.total || 0}}
     </div>
 
     <Suspense timeout="0">

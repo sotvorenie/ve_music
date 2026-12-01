@@ -4,12 +4,11 @@ import {ref} from "vue";
 import {TrackPreview} from "@/types/music.ts";
 import {Meta} from "@/types/meta.ts";
 
-import {getErrMessage, isCanceledErr} from "@/api";
+import {isCanceledErr} from "@/api";
 import {MusicService} from "@api/music/MusicService.ts";
 import {HistoryService} from "@api/history/HistoryService.ts";
 import {LikeService} from "@api/like/LikeService.ts";
 
-import {showError} from "@utils/modals.ts";
 import {abortableRequest} from "@utils/abortableRequest.ts";
 
 interface GetTracksParams {
@@ -83,10 +82,7 @@ const useTracksStore = defineStore("tracksStore", () => {
             }
         } catch (err: unknown) {
             if (isCanceledErr(err)) return
-            await showError(
-                'Что-то пошло не так',
-                getErrMessage(err, 'Не удалось загрузить треки..')
-            )
+            throw err
         } finally {
             if (isCurrent(signal)) {
                 isLoading.value = false

@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import {computed, ref} from "vue";
+import {useI18n} from "vue-i18n";
 
 import {Search, SearchTypes} from "@/types/search.ts";
-
-import {searchPlaceholders} from "@data/searchPlaceholders.ts";
 
 import {isCanceledErr} from "@/api";
 import {SearchService} from "@api/search/SearchService.ts";
@@ -32,23 +31,62 @@ const genresStore = useGenresStore();
 import useUserStore from "@store/useUserStore.ts";
 const userStore = useUserStore();
 
+const {t} = useI18n({
+  messages: {
+    ru: {
+      placeholders: {
+        all: 'Поиск по всем трекам',
+        genre: 'Поиск треков в жанре',
+        artists: 'Поиск исполнителя',
+        artistSong: 'Поиск треков исполнителя',
+        history: 'Поиск треков в истории',
+        favorites: 'Поиск треков в избранном',
+      },
+
+      tooltips: {
+        open: 'Открыть блок поиска',
+        close: 'Закрыть блок поиска',
+        search: 'Поиск',
+        clear: 'Очистить поле',
+      },
+    },
+    en: {
+      placeholders: {
+        all: 'Search across all tracks',
+        genre: 'Searching for tracks by genre',
+        artists: 'Searching for a performer',
+        artistSong: "Search for an artist's tracks",
+        history: 'Searching for tracks in history',
+        favorites: 'Search for tracks in favorites',
+      },
+
+      tooltips: {
+        open: 'Open search panel',
+        close: 'Close search panel',
+        search: 'Search',
+        clear: 'Clear field',
+      },
+    },
+  },
+})
+
 const {nextSignal} = useAbortableRequest()
 
 const placeholder = computed(() => {
   if (menuStore.menuMode === 'genres') {
     if (menuStore.listMode === 'music' && genresStore.currentGenre.id === -1)
-      return searchPlaceholders.all
+      return t('placeholders.all')
     if (menuStore.listMode === 'music' && genresStore.currentGenre.id >= 0)
-      return searchPlaceholders.genre + ' ' + genresStore.currentGenre.name
+      return t('placeholders.genre') + ' ' + genresStore.currentGenre.name
     if (menuStore.listMode === 'artists')
-      return searchPlaceholders.artists
+      return t('placeholders.artists')
     if (menuStore.listMode === 'music' && artistStore.currentArtist.id >= 0)
-      return searchPlaceholders.artistSong + ' ' + artistStore.currentArtist.name
+      return t('placeholders.artistSong') + ' ' + artistStore.currentArtist.name
   }
   if (menuStore.menuMode === 'history')
-    return searchPlaceholders.history
+    return t('placeholders.history')
   if (menuStore.menuMode === 'favorites')
-    return searchPlaceholders.favorites
+    return t('placeholders.favorites')
 })
 
 const isSearchAbsoluteOpen = ref<boolean>(false)
@@ -142,7 +180,7 @@ const handleClear = async () => {
       <template #default>
         <Transition name="fade-fast" mode="out-in">
           <span :key="`${searchStore.isOpen}`">
-            {{searchStore.isOpen ? 'Закрыть блок поиска' : 'Открыть блок поиска'}}
+            {{searchStore.isOpen ? t('tooltips.close') : t('tooltips.open')}}
           </span>
         </Transition>
       </template>
@@ -172,7 +210,7 @@ const handleClear = async () => {
             <button v-if="searchStore.searchName"
                     class="recolor-svg square-6 3xl:square-8 abs-y right-[14%] 3xl:right-[17%] flex-center hover:text-accent"
                     @click="handleClear"
-                    title="Очистить поле"
+                    :title="t('tooltips.clear')"
                     type="button"
             >
               <Icon :name="CrossIcon" :size="30" :laptop-size="24"/>
@@ -184,7 +222,7 @@ const handleClear = async () => {
                     searchStore.searchName ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
                   ]"
                   @click="search()"
-                  title="Поиск"
+                  :title="t('tooltips.search')"
                   type="button"
           >
             <Icon :name="SearchIcon" :size="20"/>

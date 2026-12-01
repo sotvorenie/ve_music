@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {onBeforeUnmount, onMounted, provide, ref} from "vue";
+import {useI18n} from "vue-i18n";
 
 import {logOut} from "@utils/auth.ts";
 
@@ -17,6 +18,31 @@ import useMessageStore from "@store/useMessageStore.ts";
 const messageStore = useMessageStore();
 import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
+
+const {t} = useI18n({
+  messages: {
+    ru: {
+      tooltips: {
+        open: 'Открыть боковое меню',
+        close: 'Закрыть меню',
+      },
+
+      topMessages: {
+        logOut: 'До новых встреч',
+      },
+    },
+    en: {
+      tooltips: {
+        open: 'Open side menu',
+        close: 'Close menu',
+      },
+
+      topMessages: {
+        logOut: 'Until we meet again',
+      },
+    },
+  },
+})
 
 const isOpen = ref<boolean>(false)
 
@@ -52,7 +78,7 @@ const successAuth = (messageText: string) => {
 const successLogout = () => {
   isUserRedact.value = false
   currentTrackStore.track.isLiked = false
-  messageStore.show('До новых встреч!!)')
+  messageStore.show(`${t('topMessages.logOut')}!!)`)
   logOut()
 }
 
@@ -81,7 +107,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKey, true))
       </template>
 
       <template #default>
-        Открыть боковое меню
+        {{t('tooltips.open')}}
       </template>
     </Tooltip>
 
@@ -111,7 +137,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKey, true))
               </template>
 
               <template #default>
-                Закрыть меню
+                {{t('tooltips.close')}}
               </template>
             </Tooltip>
           </li>

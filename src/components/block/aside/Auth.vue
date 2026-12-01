@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {ref} from "vue";
+import {useI18n} from "vue-i18n";
 
 import {AuthPayload} from "@/types/auth.ts";
 import {UserWithToken} from "@/types/user.ts";
@@ -22,6 +23,53 @@ const currentTrackStore = useCurrentTrackStore();
 const emit = defineEmits<{
   success: [message: string]
 }>()
+
+const {t} = useI18n({
+  messages: {
+    ru: {
+      headings: {
+        logIn: 'Войти',
+        register: 'Зарегистрироваться',
+      },
+
+      titles: {
+        login: 'Логин',
+        password: 'Пароль',
+        username: 'Имя пользователя',
+      },
+
+      errors: {
+        auth: 'Ошибка авторизации',
+      },
+
+      topMessages: {
+        logIn: 'Добро пожаловать',
+        register: 'Пользователь успешно зарегистрирован',
+      },
+    },
+    en: {
+      headings: {
+        logIn: 'Log in',
+        register: 'Register',
+      },
+
+      titles: {
+        login: 'Login',
+        password: 'Password',
+        username: 'Username',
+      },
+
+      errors: {
+        auth: 'Authorization error',
+      },
+
+      topMessages: {
+        logIn: 'Welcome',
+        register: 'User successfully registered',
+      },
+    },
+  },
+})
 
 const {nextSignal, isCurrent, abort} = useAbortableRequest()
 
@@ -50,7 +98,7 @@ const handleSubmit = async (e: Event) => {
     } catch (err: any) {
       if (err.isCanceled) return
       await showError(
-          'Ошибка авторизации',
+          t('errors.auth'),
           err?.detail
       )
     } finally {
@@ -64,8 +112,8 @@ const handleSubmit = async (e: Event) => {
 const success = async (response: UserWithToken) => {
   try {
     const message = isLogin.value
-        ? `Добро пожаловать, ${response.user.name} :)`
-        : 'Пользователь успешно зарегистрирован!!'
+        ? `${t('topMessages.logIn')}, ${response.user.name} :)`
+        : `${t('topMessages.register')}!!`
 
     logIn(response)
     emit('success', message)
@@ -106,13 +154,13 @@ const clear = () => {
       <ButtonUi :is-active="isLogin"
                 @click="handleTab(true)"
       >
-        Войти
+        {{t('headings.logIn')}}
       </ButtonUi>
 
       <ButtonUi :is-active="!isLogin"
                 @click="handleTab(false)"
       >
-        Зарегистрироваться
+        {{t('headings.register')}}
       </ButtonUi>
     </div>
 
@@ -128,7 +176,7 @@ const clear = () => {
                  :readonly="isLoading"
                  @blur="onBlur"
                  @input="onInput"
-                 title="Логин"
+                 :title="t('titles.login')"
                  required
                  minlength="4"
         />
@@ -137,7 +185,7 @@ const clear = () => {
                  :readonly="isLoading"
                  @blur="onBlur"
                  @input="onInput"
-                 title="Пароль"
+                 :title="t('titles.password')"
                  required
                  minlength="4"
         />
@@ -148,7 +196,7 @@ const clear = () => {
                  :readonly="isLoading"
                  @blur="onBlur"
                  @input="onInput"
-                 title="Имя пользователя"
+                 :title="t('titles.username')"
                  required
                  minlength="4"
         />
@@ -158,7 +206,7 @@ const clear = () => {
                   :is-loading="isLoading"
                   is-submit
         >
-          {{isLogin ? 'Войти' : 'Зарегистрироваться'}}
+          {{isLogin ? t('headings.logIn') : t('headings.register')}}
         </ButtonUi>
       </TransitionGroup>
     </form>

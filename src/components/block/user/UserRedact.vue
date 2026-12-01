@@ -15,6 +15,7 @@ import ButtonUi from "@ui/ButtonUi.vue";
 import useUserStore from "@store/useUserStore.ts";
 const userStore = useUserStore();
 import useMessageStore from "@store/useMessageStore.ts";
+import {useI18n} from "vue-i18n";
 const messageStore = useMessageStore();
 
 withDefaults(
@@ -33,6 +34,63 @@ const emit = defineEmits<{
   logout: [],
 }>()
 
+const {t} = useI18n({
+  messages: {
+    ru: {
+      titles: {
+        name: 'Имя',
+      },
+
+      buttons: {
+        edit: 'Рекдактировать',
+        logoOut: 'Выйти',
+      },
+
+      confirms: {
+        logOutTitle: 'Выход из профиля',
+        logOutMessage: 'Вы действительно хотите выйти',
+        editNameTitle: 'Редактирование профиля',
+        editNameMessage: 'Вы действительно хотите редактировать профиль',
+      },
+
+      errors: {
+        title: 'Ошибка редактирования профиля',
+        message: 'Не удалось редактировать имя пользователя',
+      },
+
+      topMessages: {
+        successEditName: 'Имя пользователя изменено',
+      },
+    },
+    en: {
+      titles: {
+        name: 'Name',
+      },
+
+      buttons: {
+        edit: 'Edit',
+        logoOut: 'Exit',
+      },
+
+      confirms: {
+        logOutTitle: 'Log out of profile',
+        logOutMessage: 'Do you really want to exit',
+        editNameTitle: 'Edit profile',
+        editNameMessage: 'Do you really want to edit your profile',
+      },
+
+      errors: {
+        title: 'Profile editing error',
+        message: 'Failed to edit the username',
+      },
+
+      topMessages: {
+        successEditName: 'Username changed',
+      },
+    },
+  },
+})
+
 const name = ref<string>(userStore.user.name)
 
 const redactIsActive = computed(() => {
@@ -41,16 +99,16 @@ const redactIsActive = computed(() => {
 
 const handleLogOut = async () => {
   const confirm = await showConfirm(
-      'Выход из профиля',
-      'Вы действительно хотите выйти?'
+      t('confirms.logOutTitle'),
+      `${t('confirms.logOutMessage')}?`
   )
   if (confirm) emit('logout')
 }
 
 const handleUpdateName = async () => {
   const confirm = await showConfirm(
-      'Редактирование профиля',
-      'Вы действительно хотите редактировать профиль?'
+      t('confirms.editNameTitle'),
+      `${t('confirms.editNameMessage')}?`
   )
   if (confirm) await updateName()
 }
@@ -65,8 +123,8 @@ const updateName = async () => {
   } catch (err: unknown) {
     if (isCanceledErr(err)) return
     await showError(
-        'Ошибка редактирования профиля',
-        getErrMessage(err, 'Не удалось редактировать имя пользователя')
+        t('errors.title'),
+        getErrMessage(err, t('errors.message'))
     )
   } finally {
     if (isCurrent(signal)) {
@@ -77,7 +135,7 @@ const updateName = async () => {
 
 const success = () => {
   userStore.user.name = name.value
-  messageStore.show('Имя пользователя изменено!!')
+  messageStore.show(`${t('topMessages.successEditName')}!!`)
 }
 </script>
 
@@ -86,7 +144,7 @@ const success = () => {
        class="user-redact bg-dark-15 left-102.5 top-50 rounded-big flex flex-col gap-7.5 absolute z-[1000] py-5 pr-5 pl-60 w-150 h-60"
   >
     <InputUi v-model="name"
-             title="Имя"
+             :title="t('titles.name')"
     />
 
     <div class="flex flex-col gap-3">
@@ -98,14 +156,14 @@ const success = () => {
                   :is-loading="isLoading"
                   @click="handleUpdateName"
         >
-          Редактировать
+          {{t('buttons.edit')}}
         </ButtonUi>
 
         <ButtonUi class="grow"
                   @click="handleLogOut"
                   :is-disabled="isLoading"
         >
-          Выйти
+          {{t('buttons.logoOut')}}
         </ButtonUi>
       </div>
     </div>

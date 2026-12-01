@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {computed, onBeforeMount, watch} from "vue";
+import {useI18n} from "vue-i18n";
 
 import RandomBtn from "@components/musicCard/RandomBtn.vue";
 
@@ -14,6 +15,19 @@ import useAudioStore from "@store/useAudioStore.ts";
 const audioStore = useAudioStore();
 import useControllersStore from "@store/useControllersStore.ts";
 const controllersStore = useControllersStore();
+
+const {t} = useI18n({
+  messages: {
+    ru: {
+      soundOnOff: 'Вкл/выкл звук',
+      repeatTrack: 'Повтор композиции',
+    },
+    en: {
+      soundOnOff: 'Sound on/off',
+      repeatTrack: 'Repeat track',
+    },
+  },
+})
 
 const volumePercent = computed(() => audioStore.volume * 100)
 
@@ -75,7 +89,7 @@ onBeforeMount(() => {
         </template>
 
         <template #default>
-          Вкл/выкл звук
+          {{t('soundOnOff')}}
         </template>
       </Tooltip>
 
@@ -106,7 +120,7 @@ onBeforeMount(() => {
         </template>
 
         <template #default>
-          Повтор композиции
+          {{t('repeatTrack')}}
         </template>
       </Tooltip>
     </div>

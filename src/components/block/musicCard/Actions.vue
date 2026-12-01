@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {computed, ref} from "vue";
+import {useI18n} from "vue-i18n";
 
 import {isCanceledErr} from "@/api";
 import {LikeService} from "@api/like/LikeService.ts";
@@ -21,6 +22,35 @@ import useUserStore from "@store/useUserStore.ts";
 const userStore = useUserStore();
 import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
+
+const {t} = useI18n({
+  messages: {
+    ru: {
+      modalMessages: {
+        needLogInForFavorites: 'Чтобы добавить трек в избранное необходимо авторизоваться',
+      },
+
+      tooltips: {
+        deleteFromFavorites: 'Удалить из Избранного',
+        addToFavorites: 'Добавить в Избранное',
+        numberOfListens: 'Кол-во прослушиваний',
+        trackGenre: 'Жанр трека',
+      },
+    },
+    en: {
+      modalMessages: {
+        needLogInForFavorites: 'You must be logged in to add a track to your favorites',
+      },
+
+      tooltips: {
+        deleteFromFavorites: 'Remove from Favorites',
+        addToFavorites: 'Add to Favorites',
+        numberOfListens: 'Number of listens',
+        trackGenre: 'Track genre',
+      },
+    },
+  },
+})
 
 const {nextSignal} = useAbortableRequest()
 
@@ -68,13 +98,13 @@ const handleLike = async () => {
           </template>
 
           <template #default>
-            <p class="text-center">Чтобы добавить трек в избранное необходимо авторизоваться</p>
+            <p class="text-center">{{t('modalMessages.needLogInForFavorites')}}</p>
           </template>
         </Modal>
       </template>
 
       <template #default>
-        {{currentTrackStore.track?.isLiked ? 'Удалить из Избранного' : 'Добавить в Избранное'}}
+        {{currentTrackStore.track?.isLiked ? t('tooltips.deleteFromFavorites') : t('tooltips.addToFavorites')}}
       </template>
     </Tooltip>
 
@@ -89,7 +119,7 @@ const handleLike = async () => {
         </template>
 
         <template #default>
-          Кол-во прослушиваний
+          {{t('tooltips.numberOfListens')}}
         </template>
       </Tooltip>
     </Transition>
@@ -103,7 +133,7 @@ const handleLike = async () => {
         </template>
 
         <template #default>
-          Жанр трека
+          {{t('tooltips.trackGenre')}}
         </template>
       </Tooltip>
     </Transition>

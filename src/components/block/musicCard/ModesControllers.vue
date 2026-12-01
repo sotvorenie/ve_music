@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import {useI18n} from "vue-i18n";
+
 import Tooltip from "@ui/Tooltip.vue";
 import Icon from "@ui/Icon.vue";
 
@@ -9,6 +11,19 @@ import useControllersStore from "@store/useControllersStore.ts";
 const controllersStore = useControllersStore();
 import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
+
+const {t} = useI18n({
+  messages: {
+    ru: {
+      poster: 'Постер',
+      clip: 'Клип',
+    },
+    en: {
+      poster: 'Poster',
+      clip: 'Clip',
+    },
+  },
+})
 </script>
 
 <template>
@@ -30,7 +45,7 @@ const currentTrackStore = useCurrentTrackStore();
       </template>
 
       <template #default>
-        Постер
+        {{t('poster')}}
       </template>
     </Tooltip>
 
@@ -51,7 +66,7 @@ const currentTrackStore = useCurrentTrackStore();
       </template>
 
       <template #default>
-        Клип
+        {{t('clip')}}
       </template>
     </Tooltip>
   </div>

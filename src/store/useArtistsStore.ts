@@ -4,10 +4,9 @@ import {ref} from "vue";
 import {Artist} from "@/types/artist.ts";
 import {Meta} from "@/types/meta.ts";
 
-import {getErrMessage, isCanceledErr} from "@/api";
+import {isCanceledErr} from "@/api";
 import {ArtistService} from "@api/artist/ArtistService.ts";
 
-import {showError} from "@utils/modals.ts";
 import {abortableRequest} from "@utils/abortableRequest.ts";
 
 interface GetArtistsParams {
@@ -69,10 +68,7 @@ const useArtistsStore = defineStore("artistsStore", () => {
             }
         } catch (err: unknown) {
             if (isCanceledErr(err)) return
-            await showError(
-                'Не удалось загрузить исполнителей..',
-                getErrMessage(err)
-            )
+            throw err
         } finally {
             if (isCurrent(signal)) {
                 isLoading.value = false

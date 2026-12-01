@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import {useI18n} from "vue-i18n";
+
 import {Search} from "@/types/search.ts";
 
 import Icon from "@ui/Icon.vue";
@@ -19,6 +21,17 @@ const emit = defineEmits<{
   select: [search: string]
   delete: [id: number]
 }>()
+
+const {t} = useI18n({
+  messages: {
+    ru: {
+      delete: 'Удалить запись',
+    },
+    en: {
+      delete: 'Delete entry',
+    },
+  },
+})
 </script>
 
 <template>
@@ -46,7 +59,7 @@ const emit = defineEmits<{
         </template>
 
         <template #default>
-          <span class="text-light">Удалить запись</span>
+          <span class="text-light">{{t('delete')}}</span>
         </template>
       </Tooltip>
     </li>

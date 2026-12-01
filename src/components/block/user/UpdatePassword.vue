@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import {computed, inject, Ref, ref} from "vue";
+import {useI18n} from "vue-i18n";
 
+import {getErrMessage, isCanceledErr} from "@/api";
 import {UserService} from "@api/user/UserService.ts";
 
 import {useAbortableRequest} from "@composables/useAbortableRequest.ts";
@@ -12,8 +14,68 @@ import Modal from "@ui/Modal.vue";
 import ButtonUi from "@ui/ButtonUi.vue";
 
 import useMessageStore from "@store/useMessageStore.ts";
-import {getErrMessage, isCanceledErr} from "@/api";
 const messageStore = useMessageStore();
+
+const {t} = useI18n({
+  messages: {
+    ru: {
+      buttons: {
+        changePassword: 'Сменить пароль',
+      },
+
+      headings: {
+        changePassword: 'Смена пароля',
+      },
+
+      titles: {
+        newPassword: 'Новый пароль',
+        oldPassword: 'Старый пароль',
+      },
+
+      errors: {
+        title: 'Ошибка редактирования профиля',
+        message: 'Не удалось редактировать пароль пользователя',
+      },
+
+      topMessages: {
+        successEdit: 'Пароль пользователя изменен',
+      },
+
+      confirms: {
+        title: 'Редактирование профиля',
+        message: 'Вы действительно хотите редактировать профиль',
+      },
+    },
+    en: {
+      buttons: {
+        changePassword: 'Change password',
+      },
+
+      headings: {
+        changePassword: 'Change password',
+      },
+
+      titles: {
+        newPassword: 'New password',
+        oldPassword: 'Old password',
+      },
+
+      errors: {
+        title: 'Profile editing error',
+        message: 'Failed to edit the user password',
+      },
+
+      topMessages: {
+        successEdit: 'User password changed',
+      },
+
+      confirms: {
+        title: 'Edit profile',
+        message: 'Do you really want to edit your profile',
+      },
+    },
+  },
+})
 
 const {nextSignal, isCurrent, abort} = useAbortableRequest()
 
@@ -30,8 +92,8 @@ const redactIsActive = computed(() => {
 
 const handleUpdatePassword = async () => {
   const confirm = await showConfirm(
-      'Редактирование профиля',
-      'Вы действительно хотите редактировать профиль?'
+      t('confirms.title'),
+      `${t('confirms.message')}?`
   )
   if (confirm) await updatePassword()
 }
@@ -47,8 +109,8 @@ const updatePassword = async () => {
   } catch (err: unknown) {
     if (isCanceledErr(err)) return
     await showError(
-        'Ошибка редактирования профиля',
-        getErrMessage(err, 'Не удалось редактировать пароль пользователя')
+        t('errors.title'),
+        getErrMessage(err, t('errors.message'))
     )
   } finally {
     if (isCurrent(signal)) {
@@ -59,7 +121,7 @@ const updatePassword = async () => {
 
 const success = (token: string) => {
   clearAndClose()
-  messageStore.show('Пароль пользователя изменен!!')
+  messageStore.show(`${t('topMessages.successEdit')}!!`)
   setToken(token)
 }
 
@@ -77,19 +139,19 @@ const clearAndClose = () => {
          :is-closable="!isLoading"
   >
     <template #activator="{open}">
-      <ButtonUi @click="open">Сменить пароль</ButtonUi>
+      <ButtonUi @click="open">{{t('buttons.changePassword')}}</ButtonUi>
     </template>
 
     <template #default>
       <div class="flex flex-col gap-8">
-        <p class="text-center font-semibold">Смена пароля</p>
+        <p class="text-center font-semibold">{{t('headings.changePassword')}}</p>
 
         <InputUi v-model="newPassword"
-                 title="Новый пароль"
+                 :title="t('newPassword')"
         />
 
         <InputUi v-model="oldPassword"
-                 title="Старый пароль"
+                 :title="t('oldPassword')"
         />
 
         <div class="grid grid-cols-2 gap-2">
@@ -104,7 +166,7 @@ const clearAndClose = () => {
                     :is-disabled="!redactIsActive"
                     :is-loading="isLoading"
           >
-            Редактировать
+            {{t('globals.buttons.edit')}}
           </ButtonUi>
         </div>
       </div>

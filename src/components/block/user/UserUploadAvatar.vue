@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {inject, Ref, ref} from "vue";
+import {useI18n} from "vue-i18n";
 
 import {Url} from "@/types/url.ts";
 
@@ -24,6 +25,59 @@ const userStore = useUserStore();
 import useMessageStore from "@store/useMessageStore.ts";
 const messageStore = useMessageStore();
 
+const {t} = useI18n({
+  messages: {
+    ru: {
+      titles: {
+        upload: 'Загрузить фото',
+        delete: 'Удалить',
+      },
+
+      confirms: {
+        uploadTitle: 'Загрузка аватарки',
+        uploadMessage: 'Вы действительно хотите загрузить аватар',
+        deleteTitle: 'Удаление аватарки пользователя',
+        deleteMessage: 'Вы действительно хотите удалить аватарку',
+      },
+
+      errors: {
+        uploadTitle: 'Ошибка загрузки фото',
+        uploadMessage: 'Не удалось загрузить аватар',
+        deleteTitle: 'Ошибка удаления аватарки',
+        deleteMessage: 'Не удалось удалить аватарку',
+      },
+
+      topMessages: {
+        successUpload: 'Аватарка обновлена',
+      }
+    },
+    en: {
+      titles: {
+        upload: 'Upload photo',
+        delete: 'Delete',
+      },
+
+      confirms: {
+        uploadTitle: 'Uploading an avatar',
+        uploadMessage: 'Do you really want to upload an avatar',
+        deleteTitle: 'Deleting a user avatar',
+        deleteMessage: 'Are you sure you want to delete your profile picture',
+      },
+
+      errors: {
+        uploadTitle: 'Error loading photo',
+        uploadMessage: 'Failed to upload avatar',
+        deleteTitle: 'Error deleting profile picture',
+        deleteMessage: 'Failed to delete the avatar',
+      },
+
+      topMessages: {
+        successUpload: 'Profile picture updated',
+      }
+    },
+  },
+})
+
 const {nextSignal, isCurrent} = useAbortableRequest()
 
 const isLoading = inject<Ref<boolean>>('isLoading')
@@ -46,8 +100,8 @@ const loadedAvatarFile = (files: File[] | File | null) => {
 
 const handleUploadAvatar = async (newFile: File) => {
   const confirm = await showConfirm(
-      'Загрузка аватарки',
-      'Вы действительно хотите загрузить аватар?'
+      t('confirms.uploadTitle'),
+      `${t('confirms.uploadMessage')}?`
   )
   if (confirm) await uploadAvatar(newFile)
 }
@@ -63,8 +117,8 @@ const uploadAvatar = async (newFile: File) => {
     clearAvatarData()
   } catch (err: any) {
     await showError(
-        'Ошибка загрузки фото',
-        err?.detail ?? 'Не удалось загрузить аватар..'
+        t('errors.uploadTitle'),
+        err?.detail ?? `${t('errors.uploadMessage')}..`
     )
   } finally {
     if (isLoading) isLoading.value = false
@@ -73,13 +127,13 @@ const uploadAvatar = async (newFile: File) => {
 
 const successUpdate = (response: Url) => {
   userStore.user.avatarUrl = response.url
-  messageStore.show('Аватарка обновлена!!')
+  messageStore.show(`${t('topMessages.successUpload')}!!`)
 }
 
 const handleDeleteAvatar = async () => {
   const confirm = await showConfirm(
-      'Удаление аватарки пользователя',
-      'Вы действительно хотите удалить аватарку?'
+      t('confirms.deleteTitle'),
+      `${t('confirms.deleteMessage')}?`
   )
   if (confirm) await deleteAvatar()
 }
@@ -95,8 +149,8 @@ const deleteAvatar = async () => {
   } catch (err: unknown) {
     if (isCanceledErr(err)) return
     await showError(
-        'Ошибка удаления аватарки',
-        getErrMessage(err, 'Не удалось удалить аватарку')
+        t('errors.deleteTitle'),
+        getErrMessage(err, t('errors.deleteMessage'))
     )
   } finally {
     if (isCurrent(signal) && isLoading) {
@@ -127,16 +181,16 @@ const clearAvatarData = () => {
           @update:model-value="loadedAvatarFile"
   >
     <div :class="[
-                  'img-container relative rounded-medium h-full group',
-                  !userStore.user.avatarUrl && '!bg-transparent'
-               ]"
-         title="Загрузить фото"
+            'img-container relative rounded-medium h-full group',
+            !userStore.user.avatarUrl && '!bg-transparent'
+         ]"
+         :title="t('titles.upload')"
     >
       <div class="absolute inset-0 bg-[rgba(0,0,0,.4)] transition-opacity opacity-0 hover:opacity-100 duration-300"/>
 
       <img v-if="userStore.user.avatarUrl"
            :src="`${BASE_URL}${userStore.user.avatarUrl}?t=${Date.now()}`"
-           alt="фото"
+           :alt="userStore.user.name"
       >
 
       <Icon v-else
@@ -155,7 +209,7 @@ const clearAvatarData = () => {
               :disabled="isLoading || !isUserRedact"
               @click.stop="handleDeleteAvatar"
               type="button"
-              title="Удалить"
+              :title="t('titles.delete')"
       >
         <Icon :name="CrossIcon" :size="6"/>
       </button>
