@@ -7,15 +7,15 @@ import ListArtists from "@components/list/ListArtists.vue";
 import ButtonUi from "@ui/ButtonUi.vue";
 import MusicListSkeleton from "@ui/skeletons/MusicListSkeleton.vue";
 
-import useMenuStore from "@store/useMenuStore.ts";
+import useMenuStore from "@/stores/useMenuStore.ts";
 const menuStore = useMenuStore();
-import useSearchStore from "@store/useSearchStore.ts";
+import useSearchStore from "@/stores/useSearchStore.ts";
 const searchStore = useSearchStore();
-import useArtistsStore from "@store/useArtistsStore.ts";
+import useArtistsStore from "@/stores/useArtistsStore.ts";
 const artistStore = useArtistsStore();
-import useGenresStore from "@store/useGenresStore.ts";
+import useGenresStore from "@/stores/useGenresStore.ts";
 const genresStore = useGenresStore();
-import useTracksStore from "@store/music/useTracksStore.ts";
+import useTracksStore from "@/stores/music/useTracksStore.ts";
 const tracksStore = useTracksStore();
 
 const {t} = useI18n({

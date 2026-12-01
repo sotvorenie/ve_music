@@ -12,17 +12,17 @@ import Icon from "@ui/Icon.vue";
 
 import RandomIcon from "@icons/RandomIcon.vue";
 
-import useControllersStore from "@store/useControllersStore.ts";
+import useControllersStore from "@/stores/useControllersStore.ts";
 const controllersStore = useControllersStore();
-import useSearchStore from "@store/useSearchStore.ts";
+import useSearchStore from "@/stores/useSearchStore.ts";
 const searchStore = useSearchStore();
-import useArtistsStore from "@store/useArtistsStore.ts";
+import useArtistsStore from "@/stores/useArtistsStore.ts";
 const artistStore = useArtistsStore();
-import useGenresStore from "@store/useGenresStore.ts";
+import useGenresStore from "@/stores/useGenresStore.ts";
 const genresStore = useGenresStore();
-import useRandomStore from "@store/music/useRandomStore.ts";
+import useRandomStore from "@/stores/music/useRandomStore.ts";
 const randomStore = useRandomStore();
-import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
+import useCurrentTrackStore from "@/stores/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
 
 const {t} = useI18n({

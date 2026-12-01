@@ -3,7 +3,7 @@ import {SearchTypes} from "@/types/search.ts";
 
 import {AuthService} from "@api/auth/AuthService.ts";
 
-import useUserStore from "@store/useUserStore.ts";
+import useUserStore from "@/stores/useUserStore.ts";
 
 export const setToken = (token: string) => {
     localStorage.setItem("token", token)

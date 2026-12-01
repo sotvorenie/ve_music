@@ -11,13 +11,13 @@ import {useAbortableRequest} from "@composables/useAbortableRequest.ts";
 
 import SearchList from "@components/search/SearchList.vue";
 
-import useSearchStore from "@store/useSearchStore.ts";
+import useSearchStore from "@/stores/useSearchStore.ts";
 const searchStore = useSearchStore();
-import useMenuStore from "@store/useMenuStore.ts";
+import useMenuStore from "@/stores/useMenuStore.ts";
 const menuStore = useMenuStore();
-import useArtistsStore from "@store/useArtistsStore.ts";
+import useArtistsStore from "@/stores/useArtistsStore.ts";
 const artistsStore = useArtistsStore();
-import useGenresStore from "@store/useGenresStore.ts";
+import useGenresStore from "@/stores/useGenresStore.ts";
 const genresStore = useGenresStore();
 
 const emit = defineEmits<{

@@ -14,9 +14,9 @@ import Icon from "@ui/Icon.vue";
 import MenuIcon from "@icons/MenuIcon.vue";
 import CrossIcon from "@icons/CrossIcon.vue";
 
-import useMessageStore from "@store/useMessageStore.ts";
+import useMessageStore from "@/stores/useMessageStore.ts";
 const messageStore = useMessageStore();
-import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
+import useCurrentTrackStore from "@/stores/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
 
 const {t} = useI18n({

@@ -13,7 +13,7 @@ import InputUi from "@ui/InputUi.vue";
 import Modal from "@ui/Modal.vue";
 import ButtonUi from "@ui/ButtonUi.vue";
 
-import useMessageStore from "@store/useMessageStore.ts";
+import useMessageStore from "@/stores/useMessageStore.ts";
 const messageStore = useMessageStore();
 
 const {t} = useI18n({

@@ -19,15 +19,15 @@ import MusicListSkeleton from "@ui/skeletons/MusicListSkeleton.vue";
 
 import MusicRecordIcon from "@icons/MusicRecordIcon.vue";
 
-import useAudioStore from "@store/useAudioStore.ts";
+import useAudioStore from "@/stores/useAudioStore.ts";
 const audioStore = useAudioStore();
-import useMenuStore from "@store/useMenuStore.ts";
+import useMenuStore from "@/stores/useMenuStore.ts";
 const menuStore = useMenuStore();
-import useGenresStore from "@store/useGenresStore.ts";
+import useGenresStore from "@/stores/useGenresStore.ts";
 const genresStore = useGenresStore();
-import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
+import useCurrentTrackStore from "@/stores/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
-import useTracksStore from "@store/music/useTracksStore.ts";
+import useTracksStore from "@/stores/music/useTracksStore.ts";
 const tracksStore = useTracksStore();
 
 const {load, loadMore} = useTracksLoader()

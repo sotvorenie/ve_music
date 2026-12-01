@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import useMessageStore from "@store/useMessageStore.ts";
+import useMessageStore from "@/stores/useMessageStore.ts";
 const messageStore = useMessageStore();
 
 const visible = defineModel<boolean>({default: false})

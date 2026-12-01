@@ -12,9 +12,9 @@ import UpdatePassword from "@components/user/UpdatePassword.vue";
 import InputUi from "@ui/InputUi.vue";
 import ButtonUi from "@ui/ButtonUi.vue";
 
-import useUserStore from "@store/useUserStore.ts";
+import useUserStore from "@/stores/useUserStore.ts";
 const userStore = useUserStore();
-import useMessageStore from "@store/useMessageStore.ts";
+import useMessageStore from "@/stores/useMessageStore.ts";
 import {useI18n} from "vue-i18n";
 const messageStore = useMessageStore();
 

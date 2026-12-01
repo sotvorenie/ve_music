@@ -11,13 +11,13 @@ import {GenreService} from "@api/genre/GenreService.ts";
 import Modal from "@ui/Modal.vue";
 import Icon from "@ui/Icon.vue";
 
-import useMenuStore from "@store/useMenuStore.ts";
+import useMenuStore from "@/stores/useMenuStore.ts";
 const menuStore = useMenuStore();
-import useUserStore from "@store/useUserStore.ts";
+import useUserStore from "@/stores/useUserStore.ts";
 const userStore = useUserStore();
-import useGenresStore from "@store/useGenresStore.ts";
+import useGenresStore from "@/stores/useGenresStore.ts";
 const genresStore = useGenresStore();
-import useArtistsStore from "@store/useArtistsStore.ts";
+import useArtistsStore from "@/stores/useArtistsStore.ts";
 const artistStore = useArtistsStore();
 
 const {t} = useI18n({

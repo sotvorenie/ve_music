@@ -2,9 +2,9 @@
 import {computed} from "vue";
 import {useI18n} from "vue-i18n";
 
-import useAudioStore from "@store/useAudioStore.ts";
+import useAudioStore from "@/stores/useAudioStore.ts";
 const audioStore = useAudioStore();
-import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
+import useCurrentTrackStore from "@/stores/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
 
 const {t} = useI18n({

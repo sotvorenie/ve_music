@@ -7,9 +7,9 @@ import Icon from "@ui/Icon.vue";
 import ImgIcon from "@icons/ImgIcon.vue";
 import VideoIcon from "@icons/VideoIcon.vue";
 
-import useControllersStore from "@store/useControllersStore.ts";
+import useControllersStore from "@/stores/useControllersStore.ts";
 const controllersStore = useControllersStore();
-import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
+import useCurrentTrackStore from "@/stores/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
 
 const {t} = useI18n({

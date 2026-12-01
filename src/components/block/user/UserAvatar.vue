@@ -6,7 +6,7 @@ import UserUploadAvatar from "@components/user/UserUploadAvatar.vue";
 
 import Tooltip from "@ui/Tooltip.vue";
 
-import useUserStore from "@store/useUserStore.ts";
+import useUserStore from "@/stores/useUserStore.ts";
 const userStore = useUserStore();
 
 const isUserRedact = defineModel<boolean>('isUserRedact', {required: true})

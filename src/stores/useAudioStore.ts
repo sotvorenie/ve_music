@@ -6,9 +6,9 @@ import {BASE_URL} from "@api/url.ts";
 
 import {usePlayerControllers} from "@composables/usePlayerControllers.ts";
 
-import useControllersStore from "@store//useControllersStore.ts";
-import useTracksStore from "@store/music/useTracksStore.ts";
-import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
+import useControllersStore from "@/stores//useControllersStore.ts";
+import useTracksStore from "@/stores/music/useTracksStore.ts";
+import useCurrentTrackStore from "@/stores/music/useCurrentTrackStore.ts";
 
 const useAudioStore = defineStore('audioStore', () => {
     const controllersStore = useControllersStore();

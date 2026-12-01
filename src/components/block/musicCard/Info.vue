@@ -5,7 +5,7 @@ import {showArtists} from "@utils/showArtist.ts";
 
 import Actions from "@components/musicCard/Actions.vue";
 
-import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
+import useCurrentTrackStore from "@/stores/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
 
 const nameTrackRef = ref<HTMLDivElement | null>(null)

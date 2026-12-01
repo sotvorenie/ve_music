@@ -8,11 +8,11 @@ import {useAbortableRequest} from "@composables/useAbortableRequest.ts";
 
 import SearchList from "@components/search/SearchList.vue";
 
-import useSearchStore from "@store/useSearchStore.ts";
+import useSearchStore from "@/stores/useSearchStore.ts";
 const searchStore = useSearchStore();
-import useMenuStore from "@store/useMenuStore.ts";
+import useMenuStore from "@/stores/useMenuStore.ts";
 const menuStore = useMenuStore();
-import useUserStore from "@store/useUserStore.ts";
+import useUserStore from "@/stores/useUserStore.ts";
 import {computed} from "vue";
 const userStore = useUserStore();
 

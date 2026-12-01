@@ -3,10 +3,10 @@ import {createPinia, setActivePinia} from "pinia";
 
 import {usePlayerControllers} from "@composables/usePlayerControllers.ts";
 
-import useControllersStore from "@store/useControllersStore.ts";
-import useTracksStore from "@store/music/useTracksStore.ts";
-import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
-import useRandomStore from "@store/music/useRandomStore.ts";
+import useControllersStore from "@/stores/useControllersStore.ts";
+import useTracksStore from "@/stores/music/useTracksStore.ts";
+import useCurrentTrackStore from "@/stores/music/useCurrentTrackStore.ts";
+import useRandomStore from "@/stores/music/useRandomStore.ts";
 
 describe('usePlayerControllers', () => {
     beforeEach(() => {

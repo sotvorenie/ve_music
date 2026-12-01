@@ -2,11 +2,11 @@ import {TrackPreview} from "@/types/music.ts";
 
 import {getTrackInfoFromPreview} from "@utils/getTrackInfoFromPreview.ts";
 
-import useControllersStore from "@store/useControllersStore.ts";
-import useTracksStore from "@store/music/useTracksStore.ts";
-import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
-import useAudioStore from "@store/useAudioStore.ts";
-import useRandomStore from "@store/music/useRandomStore.ts";
+import useControllersStore from "@/stores/useControllersStore.ts";
+import useTracksStore from "@/stores/music/useTracksStore.ts";
+import useCurrentTrackStore from "@/stores/music/useCurrentTrackStore.ts";
+import useAudioStore from "@/stores/useAudioStore.ts";
+import useRandomStore from "@/stores/music/useRandomStore.ts";
 
 export const usePlayerControllers = () => {
     const controllersStore = useControllersStore();

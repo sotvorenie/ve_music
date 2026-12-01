@@ -4,8 +4,8 @@ import {getErrMessage} from "@/api";
 
 import {showError} from "@utils/modals.ts";
 
-import useArtistsStore from "@store/useArtistsStore.ts";
-import useSearchStore from "@store/useSearchStore.ts";
+import useArtistsStore from "@/stores/useArtistsStore.ts";
+import useSearchStore from "@/stores/useSearchStore.ts";
 
 export const useArtistsLoader = () => {
     const artistsStore = useArtistsStore();

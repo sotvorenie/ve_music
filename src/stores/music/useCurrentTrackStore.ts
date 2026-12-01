@@ -8,8 +8,8 @@ import {MusicService} from "@api/music/MusicService.ts";
 
 import {abortableRequest} from "@utils/abortableRequest.ts";
 
-import useAudioStore from "@store/useAudioStore.ts";
-import useControllersStore from "@store/useControllersStore.ts";
+import useAudioStore from "@/stores/useAudioStore.ts";
+import useControllersStore from "@/stores/useControllersStore.ts";
 
 interface UpdateTrackParams {
     id: number | undefined

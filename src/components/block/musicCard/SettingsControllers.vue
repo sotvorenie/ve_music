@@ -11,9 +11,9 @@ import SoundOffIcon from "@icons/SoundOffIcon.vue";
 import SoundOnIcon from "@icons/SoundOnIcon.vue";
 import RepeatIcon from "@icons/RepeatIcon.vue";
 
-import useAudioStore from "@store/useAudioStore.ts";
+import useAudioStore from "@/stores/useAudioStore.ts";
 const audioStore = useAudioStore();
-import useControllersStore from "@store/useControllersStore.ts";
+import useControllersStore from "@/stores/useControllersStore.ts";
 const controllersStore = useControllersStore();
 
 const {t} = useI18n({

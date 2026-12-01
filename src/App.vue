@@ -16,11 +16,11 @@ import GenresSkeleton from "@ui/skeletons/GenresSkeleton.vue";
 import Vignette from "@ui/Vignette.vue";
 import TopMessage from "@ui/TopMessage.vue";
 
-import useMessageStore from "@store/useMessageStore.ts";
+import useMessageStore from "@/stores/useMessageStore.ts";
 const messageStore = useMessageStore();
-import useUserStore from "@store/useUserStore.ts";
+import useUserStore from "@/stores/useUserStore.ts";
 const userStore = useUserStore();
-import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
+import useCurrentTrackStore from "@/stores/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
 
 const visible = ref(false)

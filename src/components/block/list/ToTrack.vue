@@ -8,9 +8,9 @@ import Tooltip from "@ui/Tooltip.vue";
 
 import RadioIcon from "@icons/RadioIcon.vue";
 
-import useSearchStore from "@store/useSearchStore.ts";
+import useSearchStore from "@/stores/useSearchStore.ts";
 const searchStore = useSearchStore();
-import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
+import useCurrentTrackStore from "@/stores/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
 
 const props = defineProps<{

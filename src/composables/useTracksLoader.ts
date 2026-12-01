@@ -4,11 +4,11 @@ import {getErrMessage} from "@/api";
 
 import {showError} from "@utils/modals.ts";
 
-import useTracksStore from "@store/music/useTracksStore.ts";
-import useSearchStore from '@store/useSearchStore'
-import useArtistsStore from '@store/useArtistsStore.ts'
-import useGenresStore from '@store/useGenresStore'
-import useMenuStore from '@store/useMenuStore'
+import useTracksStore from "@/stores/music/useTracksStore.ts";
+import useSearchStore from '@/stores/useSearchStore'
+import useArtistsStore from '@/stores/useArtistsStore.ts'
+import useGenresStore from '@/stores/useGenresStore'
+import useMenuStore from '@/stores/useMenuStore'
 
 export const useTracksLoader = () => {
     const tracksStore = useTracksStore()

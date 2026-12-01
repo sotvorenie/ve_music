@@ -20,9 +20,9 @@ import FoxIcon from "@icons/FoxIcon.vue";
 import EditIcon from "@icons/EditIcon.vue";
 import CrossIcon from "@icons/CrossIcon.vue";
 
-import useUserStore from "@store/useUserStore.ts";
+import useUserStore from "@/stores/useUserStore.ts";
 const userStore = useUserStore();
-import useMessageStore from "@store/useMessageStore.ts";
+import useMessageStore from "@/stores/useMessageStore.ts";
 const messageStore = useMessageStore();
 
 const {t} = useI18n({
