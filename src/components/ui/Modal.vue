@@ -47,7 +47,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', handleEsc))
            @click="close"
       >
         <div class="bg-dark-15 p-5 rounded-medium"
-             :style="{width: `${size / 16}rem`}"
+             :style="{width: `${(size ?? 400) / 16}rem`}"
              @click.stop
         >
           <slot name="default" :close="close"/>
