@@ -37,7 +37,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', handleEsc))
   <Transition name="fade-small">
     <Teleport to="body">
       <div v-if="isVisible"
-           class="modal absolute inset-0 z-[10000] flex-center bg-[rgba(0,0,0,.6)] backdrop-blur-[5px]"
+           class="absolute inset-0 z-[10000] flex-center bg-dark/60 backdrop-blur-[5px]"
            @click="close"
       >
         <div class="bg-dark-15 p-5 rounded-medium"
