@@ -5,9 +5,9 @@ import SettingsControllers from "@components/musicCard/SettingsControllers.vue";
 import TrackControllers from "@components/musicCard/TrackControllers.vue";
 import ModesControllers from "@components/musicCard/ModesControllers.vue";
 
-import useAudioStore from "@store/useAudioStore.ts";
+import useAudioStore from "@/stores/useAudioStore.ts";
 const audioStore = useAudioStore();
-import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
+import useCurrentTrackStore from "@/stores/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
 
 const allKeyCodes = {

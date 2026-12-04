@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {ref, watchEffect} from "vue";
+import {useI18n} from "vue-i18n";
 
 import ButtonUi from "@ui/ButtonUi.vue";
 import Icon from "@ui/Icon.vue";
@@ -7,14 +8,25 @@ import Tooltip from "@ui/Tooltip.vue";
 
 import RadioIcon from "@icons/RadioIcon.vue";
 
-import useSearchStore from "@store/useSearchStore.ts";
+import useSearchStore from "@/stores/useSearchStore.ts";
 const searchStore = useSearchStore();
-import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
+import useCurrentTrackStore from "@/stores/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
 
 const props = defineProps<{
   activeLiRef: HTMLLIElement | null
 }>()
+
+const {t} = useI18n({
+  messages: {
+    ru: {
+      toTrack: 'К треку',
+    },
+    en: {
+      toTrack: 'To the track',
+    },
+  },
+})
 
 let observer: IntersectionObserver | null = null
 
@@ -68,7 +80,7 @@ watchEffect((onCleanup) => {
       </template>
 
       <template #default>
-        К треку
+        {{t('toTrack')}}
       </template>
     </Tooltip>
   </Transition>

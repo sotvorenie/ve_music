@@ -30,7 +30,7 @@ export default defineConfig(async () => ({
             '@icons': fileURLToPath(new URL('./src/components/icons', import.meta.url)),
             '@composables': fileURLToPath(new URL('./src/composables', import.meta.url)),
             '@data': fileURLToPath(new URL('./src/data', import.meta.url)),
-            '@store': fileURLToPath(new URL('./src/store', import.meta.url)),
+            '@store': fileURLToPath(new URL('./src/stores', import.meta.url)),
             '@utils': fileURLToPath(new URL('./src/utils', import.meta.url)),
             '@components': fileURLToPath(new URL('./src/components/block', import.meta.url)),
             '@ui': fileURLToPath(new URL('./src/components/ui', import.meta.url)),

@@ -3,9 +3,9 @@ import {computed, ref, watch} from "vue";
 
 import {formatTime} from "@utils/formatTime.ts";
 
-import useAudioStore from "@store/useAudioStore.ts";
+import useAudioStore from "@/stores/useAudioStore.ts";
 const audioStore = useAudioStore();
-import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
+import useCurrentTrackStore from "@/stores/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
 
 const inputRef = ref<HTMLInputElement | null>(null)

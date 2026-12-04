@@ -1,17 +1,11 @@
 <script setup lang="ts">
 import {onBeforeUnmount, onMounted} from "vue";
 
-import ButtonUi from "@ui/ButtonUi.vue";
-
 const props = withDefaults(
     defineProps<{
-      closeVisible?: boolean
-      closeText?: string
       size?: number
       isClosable?: boolean
     }>(), {
-      closeVisible: false,
-      closeText: 'Ок',
       size: 400,
       isClosable: true,
     }
@@ -51,13 +45,6 @@ onBeforeUnmount(() => document.removeEventListener('keydown', handleEsc))
              @click.stop
         >
           <slot name="default" :close="close"/>
-
-          <ButtonUi v-if="closeVisible"
-                    class="uppercase mt-7.5 mx-auto w-[min(100%,_25rem)]"
-                    @click="close"
-          >
-            {{closeText}}
-          </ButtonUi>
         </div>
       </div>
     </Teleport>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {onUnmounted, ref, watch} from 'vue';
 import { Cropper } from 'vue-advanced-cropper';
+import {useI18n} from "vue-i18n";
 
 import {showError} from "@utils/modals.ts";
 
@@ -19,6 +20,37 @@ const emit = defineEmits<{
   cropped: [croppedFile: File],
   cancel: [],
 }>()
+
+const {t} = useI18n({
+  messages: {
+    ru: {
+      buttons: {
+        cancel: 'Отмена',
+        done: 'Готово',
+      },
+
+      errors: {
+        title: 'Ошибка обрезки фото',
+        message: 'Не удалось обрезать фото',
+      },
+
+      rotate: 'Повернуть',
+    },
+    en: {
+      buttons: {
+        cancel: 'Cancel',
+        done: 'Done',
+      },
+
+      errors: {
+        title: 'Photo cropping error',
+        message: 'Failed to crop the photo',
+      },
+
+      rotate: 'Rotate',
+    },
+  },
+})
 
 const URL = window.URL
 
@@ -51,8 +83,8 @@ const crop = () => {
 
 const onError = () => {
   showError(
-      'Ошибка обрезки фото',
-      'Не удалось обрезать фото..'
+      t('errors.title'),
+      `${t('errors.message')}..`
   )
 }
 
@@ -96,7 +128,7 @@ onUnmounted(() => {
 
     <div class="bg-dark-alt mb-5 p-2 rounded-b-regular">
       <div class="flex items-center gap-3">
-        <span>Повернуть:</span>
+        <span>{{t('rotate')}}:</span>
 
         <span>{{rotateAngle}} °</span>
       </div>
@@ -114,11 +146,11 @@ onUnmounted(() => {
 
     <div class="grid grid-cols-2 gap-3">
       <ButtonUi @click="emit('cancel')">
-        Отмена
+        {{t('buttons.cancel')}}
       </ButtonUi>
 
       <ButtonUi @click="crop">
-        Готово
+        {{t('buttons.done')}}
       </ButtonUi>
     </div>
   </div>

@@ -4,17 +4,14 @@ import LikeIcon from "@icons/LikeIcon.vue";
 
 export const menuList = [
     {
-        name: 'Жанры',
         value: 'genres',
         icon: MusicIcon,
     },
     {
-        name: 'История',
         value: 'history',
         icon: HistoryIcon,
     },
     {
-        name: 'Избранное',
         value: 'favorites',
         icon: LikeIcon,
     },

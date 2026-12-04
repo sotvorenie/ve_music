@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {ref, watch} from "vue";
+import {useI18n} from "vue-i18n";
 
 import {isCanceledErr} from "@/api";
 import {MusicService} from "@api/music/MusicService.ts";
@@ -11,18 +12,29 @@ import Icon from "@ui/Icon.vue";
 
 import RandomIcon from "@icons/RandomIcon.vue";
 
-import useControllersStore from "@store/useControllersStore.ts";
+import useControllersStore from "@/stores/useControllersStore.ts";
 const controllersStore = useControllersStore();
-import useSearchStore from "@store/useSearchStore.ts";
+import useSearchStore from "@/stores/useSearchStore.ts";
 const searchStore = useSearchStore();
-import useArtistsStore from "@store/useArtistsStore.ts";
+import useArtistsStore from "@/stores/useArtistsStore.ts";
 const artistStore = useArtistsStore();
-import useGenresStore from "@store/useGenresStore.ts";
+import useGenresStore from "@/stores/useGenresStore.ts";
 const genresStore = useGenresStore();
-import useRandomStore from "@store/music/useRandomStore.ts";
+import useRandomStore from "@/stores/music/useRandomStore.ts";
 const randomStore = useRandomStore();
-import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
+import useCurrentTrackStore from "@/stores/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
+
+const {t} = useI18n({
+  messages: {
+    ru: {
+      tooltipMessage: 'Воспроизведение в случайном порядке',
+    },
+    en: {
+      tooltipMessage: 'Shuffle playback',
+    },
+  },
+})
 
 const {nextSignal, isCurrent} = useAbortableRequest()
 
@@ -38,7 +50,7 @@ const handleIsRandom = () => {
 }
 
 const clearInfo = () => {
-  randomStore.randomIds = []
+  randomStore.randomIds = new Map()
   randomStore.randomIndex = 0
   randomStore.randomSeed = (Math.random() * 2) - 1
   page.value = 1
@@ -65,7 +77,10 @@ const getRandomMusicIds = async (isClear: boolean = false) => {
       signal,
     )
 
-    randomStore.randomIds.push(...response.data)
+    response.data.forEach((id) => {
+      const key = randomStore.randomIds.size
+      randomStore.randomIds.set(key, id)
+    })
     hasMore.value = response.meta.hasMore
     loadedPages.value.add(page.value)
     page.value += 1
@@ -89,7 +104,7 @@ watch(
 watch(
     () => randomStore.randomIndex,
     (index) => {
-      if (index >= randomStore.randomIds.length - 3) {
+      if (index >= randomStore.randomIds.size - 3) {
         getRandomMusicIds()
       }
     }
@@ -98,7 +113,7 @@ watch(
 watch(
     () => currentTrackStore.track.id,
     (id) => {
-      if (id >= 0 && controllersStore.isRandom && !randomStore.randomIds.length) {
+      if (id >= 0 && controllersStore.isRandom && !randomStore.randomIds.size) {
         getRandomMusicIds()
       }
     }
@@ -122,7 +137,7 @@ watch(
     </template>
 
     <template #default>
-      Воспроизведение в случайном порядке
+      {{t('tooltipMessage')}}
     </template>
   </Tooltip>
 

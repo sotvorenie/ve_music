@@ -1,10 +1,22 @@
 <script setup lang="ts">
 import {computed} from "vue";
+import {useI18n} from "vue-i18n";
 
-import useAudioStore from "@store/useAudioStore.ts";
+import useAudioStore from "@/stores/useAudioStore.ts";
 const audioStore = useAudioStore();
-import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
+import useCurrentTrackStore from "@/stores/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
+
+const {t} = useI18n({
+  messages: {
+    ru: {
+      auto: 'Авто',
+    },
+    en: {
+      auto: 'Auto',
+    },
+  },
+})
 
 const isVisible = defineModel('visible', {type: Boolean, required: true})
 
@@ -15,7 +27,7 @@ const handleBitrate = (bitrate: number) => {
 
 const bitrates = computed(() => {
   return [
-    {label: 'Авто', value: -1},
+    {label: t('auto'), value: -1},
     ...[...currentTrackStore.track.bitrates].sort((a, b) => b - a)?.map(bitrate => ({
       label: `${bitrate} Кб/с`,
       value: bitrate,

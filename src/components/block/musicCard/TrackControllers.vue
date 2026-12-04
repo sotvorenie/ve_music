@@ -9,7 +9,7 @@ import Icon from "@ui/Icon.vue";
 
 import ArrowIcon from "@icons/ArrowIcon.vue";
 
-import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
+import useCurrentTrackStore from "@/stores/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
 
 const {prev, next} = usePlayerControllers()

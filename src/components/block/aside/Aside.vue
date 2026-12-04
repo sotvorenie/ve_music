@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {onBeforeUnmount, onMounted, provide, ref} from "vue";
+import {useI18n} from "vue-i18n";
 
 import {logOut} from "@utils/auth.ts";
 
@@ -13,10 +14,35 @@ import Icon from "@ui/Icon.vue";
 import MenuIcon from "@icons/MenuIcon.vue";
 import CrossIcon from "@icons/CrossIcon.vue";
 
-import useMessageStore from "@store/useMessageStore.ts";
+import useMessageStore from "@/stores/useMessageStore.ts";
 const messageStore = useMessageStore();
-import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
+import useCurrentTrackStore from "@/stores/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
+
+const {t} = useI18n({
+  messages: {
+    ru: {
+      tooltips: {
+        open: 'Открыть боковое меню',
+        close: 'Закрыть меню',
+      },
+
+      topMessages: {
+        logOut: 'До новых встреч',
+      },
+    },
+    en: {
+      tooltips: {
+        open: 'Open side menu',
+        close: 'Close menu',
+      },
+
+      topMessages: {
+        logOut: 'Until we meet again',
+      },
+    },
+  },
+})
 
 const isOpen = ref<boolean>(false)
 
@@ -52,7 +78,7 @@ const successAuth = (messageText: string) => {
 const successLogout = () => {
   isUserRedact.value = false
   currentTrackStore.track.isLiked = false
-  messageStore.show('До новых встреч!!)')
+  messageStore.show(`${t('topMessages.logOut')}!!)`)
   logOut()
 }
 
@@ -81,13 +107,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKey, true))
       </template>
 
       <template #default>
-        Открыть боковое меню
+        {{t('tooltips.open')}}
       </template>
     </Tooltip>
 
     <Transition name="fade">
       <div v-if="isOpen"
-           class="absolute z-[1000] inset-0 backdrop-brightness-[0.2] backdrop-blur-[5px] bg-[rgba(0,0,0,.6)]"
+           class="absolute z-[1001] inset-0 backdrop-brightness-[0.2] backdrop-blur-[5px] bg-[rgba(0,0,0,.6)]"
            @click="closeBlocksByEscape"
       />
     </Transition>
@@ -111,7 +137,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKey, true))
               </template>
 
               <template #default>
-                Закрыть меню
+                {{t('tooltips.close')}}
               </template>
             </Tooltip>
           </li>

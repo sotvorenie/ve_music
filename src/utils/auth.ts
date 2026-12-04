@@ -1,11 +1,18 @@
 import {UserWithToken} from "@/types/user.ts";
+import {SearchTypes} from "@/types/search.ts";
 
 import {AuthService} from "@api/auth/AuthService.ts";
 
-import useUserStore from "@store/useUserStore.ts";
+import useUserStore from "@/stores/useUserStore.ts";
 
 export const setToken = (token: string) => {
     localStorage.setItem("token", token)
+}
+
+const clearSearchHistories = () => {
+    [...Object.values(SearchTypes)].forEach(type => {
+        localStorage.removeItem(`searchHistory_${type}`)
+    })
 }
 
 export const logIn = (data: UserWithToken): void => {
@@ -14,6 +21,7 @@ export const logIn = (data: UserWithToken): void => {
     setToken(data.token)
     userStore.user = data.user
     userStore.isLogged = true
+    clearSearchHistories()
 }
 
 export const logOut = (): void => {

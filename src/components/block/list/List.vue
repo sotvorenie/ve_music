@@ -1,20 +1,43 @@
 <script setup lang="ts">
+import {useI18n} from "vue-i18n";
+
 import ListMusic from "@components/list/ListMusic.vue";
 import ListArtists from "@components/list/ListArtists.vue";
 
 import ButtonUi from "@ui/ButtonUi.vue";
 import MusicListSkeleton from "@ui/skeletons/MusicListSkeleton.vue";
 
-import useMenuStore from "@store/useMenuStore.ts";
+import useMenuStore from "@/stores/useMenuStore.ts";
 const menuStore = useMenuStore();
-import useSearchStore from "@store/useSearchStore.ts";
+import useSearchStore from "@/stores/useSearchStore.ts";
 const searchStore = useSearchStore();
-import useArtistsStore from "@store/useArtistsStore.ts";
+import useArtistsStore from "@/stores/useArtistsStore.ts";
 const artistStore = useArtistsStore();
-import useGenresStore from "@store/useGenresStore.ts";
+import useGenresStore from "@/stores/useGenresStore.ts";
 const genresStore = useGenresStore();
-import useTracksStore from "@store/music/useTracksStore.ts";
+import useTracksStore from "@/stores/music/useTracksStore.ts";
 const tracksStore = useTracksStore();
+
+const {t} = useI18n({
+  messages: {
+    ru: {
+      buttons: {
+        music: 'Музыка',
+        artists: 'Исполнители',
+      },
+
+      artistsCount: 'Исполнителей',
+    },
+    en: {
+      buttons: {
+        music: 'Music',
+        artists: 'Performers',
+      },
+
+      artistsCount: 'Performers',
+    },
+  },
+})
 
 const listComponents = {
   music: ListMusic,
@@ -23,6 +46,7 @@ const listComponents = {
 
 const handleTracksTab = async () => {
   artistStore.abort()
+  artistStore.currentArtist.id = -1
   genresStore.currentGenre = genresStore.genres[0]
   menuStore.listMode = 'music';
 }
@@ -36,7 +60,7 @@ const handleArtistsTab = async () => {
 <template>
 
   <div :class="[
-           'list-wrapper absolute z-10 top-15 left-66 3xl:left-100 w-100 h-[80vh] transition-[transform,height] duration-500',
+           'list-wrapper absolute z-10 top-15 left-66 3xl:left-100 w-100 h-[80vh] transition-all duration-500',
            searchStore.isOpen && 'h-[70vh] translate-y-20'
        ]"
   >
@@ -48,13 +72,13 @@ const handleArtistsTab = async () => {
       <ButtonUi :is-active="menuStore.listMode === 'music'"
                 @click="handleTracksTab"
       >
-        Музыка
+        {{t('buttons.music')}}
       </ButtonUi>
 
       <ButtonUi :is-active="menuStore.listMode === 'artists'"
                 @click="handleArtistsTab"
       >
-        Исполнители
+        {{t('buttons.artists')}}
       </ButtonUi>
     </div>
 
@@ -71,7 +95,7 @@ const handleArtistsTab = async () => {
     </template>
 
     <div v-if="menuStore.listMode === 'artists'" class="mb-2.5">
-      Исполнителей: {{artistStore.meta.total || 0}}
+      {{t('artistsCount')}}: {{artistStore.meta.total || 0}}
     </div>
 
     <Suspense timeout="0">

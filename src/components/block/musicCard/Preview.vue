@@ -3,11 +3,11 @@ import {computed, ref, watchEffect} from "vue";
 
 import {BASE_URL} from "@api/url.ts";
 
-import useAudioStore from "@store/useAudioStore.ts";
+import useAudioStore from "@/stores/useAudioStore.ts";
 const audioStore = useAudioStore();
-import useControllersStore from "@store/useControllersStore.ts";
+import useControllersStore from "@/stores/useControllersStore.ts";
 const controllersStore = useControllersStore();
-import useCurrentTrackStore from "@store/music/useCurrentTrackStore.ts";
+import useCurrentTrackStore from "@/stores/music/useCurrentTrackStore.ts";
 const currentTrackStore = useCurrentTrackStore();
 
 const visibleImage = computed(() => {

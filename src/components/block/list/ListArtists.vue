@@ -12,11 +12,11 @@ import Empty from "@ui/empty/Empty.vue";
 
 import FoxIcon from "@icons/FoxIcon.vue";
 
-import useArtistsStore from "@store/useArtistsStore.ts";
+import useArtistsStore from "@/stores/useArtistsStore.ts";
 const artistStore = useArtistsStore();
-import useMenuStore from "@store/useMenuStore.ts";
+import useMenuStore from "@/stores/useMenuStore.ts";
 const menuStore = useMenuStore();
-import useGenresStore from "@store/useGenresStore.ts";
+import useGenresStore from "@/stores/useGenresStore.ts";
 const genresStore = useGenresStore();
 
 const {load, loadMore} = useArtistsLoader()
@@ -25,13 +25,13 @@ const listRef = ref<HTMLUListElement | null>(null)
 const lastLiRef = ref<HTMLLIElement | null>(null)
 
 const handleArtist = async (artist: Artist) => {
-  artistStore.currentArtist = artist
+  artistStore.currentArtist = {...artist}
   genresStore.clear()
 
   menuStore.listMode = 'music'
 }
 
-await load()
+if (!artistStore.artists.length) await load()
 
 useObserve(
     lastLiRef,

@@ -1,29 +1,58 @@
 <script setup lang="ts">
 import {ref} from "vue";
+import {useI18n} from "vue-i18n";
 
 import {Genre} from "@/types/genre.ts";
 
-import {GenreService} from "@api/genre/GenreService.ts";
-
 import {menuList} from "@data/menuList.ts";
+
+import {GenreService} from "@api/genre/GenreService.ts";
 
 import Modal from "@ui/Modal.vue";
 import Icon from "@ui/Icon.vue";
 
-import useMenuStore from "@store/useMenuStore.ts";
+import useMenuStore from "@/stores/useMenuStore.ts";
 const menuStore = useMenuStore();
-import useUserStore from "@store/useUserStore.ts";
+import useUserStore from "@/stores/useUserStore.ts";
 const userStore = useUserStore();
-import useGenresStore from "@store/useGenresStore.ts";
+import useGenresStore from "@/stores/useGenresStore.ts";
 const genresStore = useGenresStore();
+import useArtistsStore from "@/stores/useArtistsStore.ts";
+const artistStore = useArtistsStore();
+
+const {t} = useI18n({
+  messages: {
+    ru: {
+      menu: {
+        genres: 'Жанры',
+        history: 'История',
+        favorites: 'Избранное',
+      },
+
+      indexText: 'необходимо авторизоваться',
+      history: 'Для доступа к истории прослушиваний',
+      favorites: 'Для доступа к понравившимся трекам',
+    },
+    en: {
+      menu: {
+        genres: 'Genres',
+        history: 'History',
+        favorites: 'Favorites',
+      },
+
+      indexText: 'you need to log in',
+      history: 'To access your listening history',
+      favorites: 'To access your favorite tracks',
+    },
+  },
+})
 
 const activeTabIndex = ref<number>(0)
 
 const modalText = ref<string>('')
-const indexErrorText = 'необходимо авторизоваться'
 const allErrorsText: Record<string, string> = {
-  history: `Для доступа к истории прослушиваний ${indexErrorText}`,
-  favorites: `Для доступа к понравившимся трекам ${indexErrorText}`,
+  history: `${t('history')} ${t('indexText')}`,
+  favorites: `${t('favorites')} ${t('indexText')}`,
 }
 
 const handleErrorModal = (type: string, func: Function) => {
@@ -32,12 +61,14 @@ const handleErrorModal = (type: string, func: Function) => {
 }
 
 const handleMenuItem = (index: number) => {
+  artistStore.currentArtist.id = -1
   activeTabIndex.value = index
   menuStore.menuMode = menuList[index].value as 'genres' | 'history' | 'favorites'
   menuStore.listMode = 'music'
 }
 
 const handleGenre = (genre: Genre) => {
+  artistStore.currentArtist.id = -1
   genresStore.currentGenre = genre
   menuStore.listMode = 'music'
 }
@@ -65,7 +96,7 @@ await getGenres()
   >
     <ul class="flex flex-col">
       <li v-for="(item, index) in menuList"
-          :key="item.name"
+          :key="item.value"
           class="menu__item"
       >
         <Modal close-visible>
@@ -78,7 +109,7 @@ await getGenres()
                     type="button"
             >
               <Icon :name="item.icon" :size="35"/>
-              <span class="menu__name">{{item.name}}</span>
+              <span class="menu__name">{{t(`menu.${item.value}`)}}</span>
             </button>
           </template>
 
@@ -106,7 +137,7 @@ await getGenres()
               >
                 <button :class="[
                             'p-3.5 3xl:p-5 font-medium w-full text-left rounded-regular transition-[backdrop-filter] hover:backdrop-brightness-[.88] hover:text-accent',
-                            genresStore.currentGenre.id === genre.id && 'pointer-events-none backdrop-brightness-[.8]',
+                            genresStore.currentGenre.id === genre.id && artistStore.currentArtist.id < 0 && 'pointer-events-none backdrop-brightness-[.8]',
                         ]"
                         @click="handleGenre(genre)"
                         type="button"

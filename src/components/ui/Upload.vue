@@ -77,18 +77,23 @@ const onChange = (e: Event) => {
 
 <template>
   <div class="flex flex-col gap-2 w-full">
-    <label
-        @dragenter.prevent="!isDisabled && (isDragging = true)"
-        @dragleave.prevent="!isDisabled && (isDragging = false)"
-        @dragover.prevent
-        @drop.prevent="!isDisabled && onDrop($event)"
-        class="flex flex-col"
-        :class="[
-            isDisabled ? 'cursor-default pointer-events-none' : 'cursor-pointer',
-            { 'bg-accent-soft/50 border-accent': isDragging }
-        ]"
+    <label :class="[
+               'flex flex-col',
+                isDisabled ? 'cursor-default pointer-events-none' : 'cursor-pointer',
+                { 'bg-accent-soft/50 border-accent': isDragging }
+            ]"
+            @dragenter.prevent="!isDisabled && (isDragging = true)"
+            @dragleave.prevent="!isDisabled && (isDragging = false)"
+            @dragover.prevent
+            @drop.prevent="!isDisabled && onDrop($event)"
     >
-      <input type="file" :multiple="multiple" :accept="accept" :disabled="isDisabled" class="hidden" @change="onChange" />
+      <input class="hidden"
+             :multiple="multiple"
+             :accept="accept"
+             :disabled="isDisabled"
+             @change="onChange"
+             type="file"
+      />
       <slot/>
     </label>
   </div>

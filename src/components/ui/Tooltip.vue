@@ -4,7 +4,7 @@ import {onBeforeUnmount, onMounted, ref} from "vue";
 withDefaults(
     defineProps<{
       hidden?: boolean
-      position?: 'top' | 'right' | 'bottom-right'
+      position?: 'top' | 'left' | 'right' | 'bottom-right'
       hasDelay?: boolean
       hasHover?: boolean
     }>(), {
@@ -29,7 +29,7 @@ onBeforeUnmount(() => globalThis.removeEventListener('click', handleClickOutside
 <template>
 
   <div :class="[
-            'tooltip relative z-[100] leading-none',
+            'tooltip relative z-[1001] leading-none',
             hasDelay && 'has-delay',
             show && 'is-active',
             hasHover && 'has-hover',

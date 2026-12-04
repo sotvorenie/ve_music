@@ -7,7 +7,7 @@ import {AuthService} from "@api/auth/AuthService.ts";
 
 import {getMe, logIn, logOut, setToken} from "@utils/auth.ts";
 
-import useUserStore from "@store/useUserStore.ts";
+import useUserStore from "@/stores/useUserStore.ts";
 
 vi.mock('@api/auth/AuthService', () => ({
     AuthService: {

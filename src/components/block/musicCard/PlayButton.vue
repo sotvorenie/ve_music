@@ -2,7 +2,7 @@
 import {ref, watch} from "vue";
 import {createTimeline} from "animejs";
 
-import useAudioStore from "@store/useAudioStore.ts";
+import useAudioStore from "@/stores/useAudioStore.ts";
 const audioStore = useAudioStore();
 
 const pathRef = ref<SVGPathElement | null>(null)

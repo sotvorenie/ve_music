@@ -1,20 +1,34 @@
 <script setup lang="ts">
 import {computed, inject, Ref} from "vue";
+import {useI18n} from "vue-i18n";
 
 import UserUploadAvatar from "@components/user/UserUploadAvatar.vue";
 
 import Tooltip from "@ui/Tooltip.vue";
 
-import useUserStore from "@store/useUserStore.ts";
+import useUserStore from "@/stores/useUserStore.ts";
 const userStore = useUserStore();
 
 const isUserRedact = defineModel<boolean>('isUserRedact', {required: true})
 const isAuth = defineModel<boolean>('isAuth', {required: true})
 
+const {t} = useI18n({
+  messages: {
+    ru: {
+      edit: 'Редактировать профиль',
+      auth: 'Войти/Зарегистрироваться',
+    },
+    en: {
+      edit: 'Edit profile',
+      auth: 'Log in/Register',
+    },
+  },
+})
+
 const isLoading = inject<Ref<boolean>>('isLoading')
 
 const avatarTitle = computed(() => {
-  return userStore.user.id >= 0 ? 'Редактировать профиль' : 'Войти/Зарегистрироваться'
+  return userStore.user.id >= 0 ? t('edit') : t('auth')
 })
 
 const handleAvatar = () => {
